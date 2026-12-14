@@ -42,9 +42,9 @@ export function PrismaticCanvas() {
     window.addEventListener("pointermove", onMove, { passive: true });
 
     const ribbons = [
-      { colorA: "rgba(34, 211, 238, 0.20)", colorB: "rgba(59, 130, 246, 0.14)", colorC: "rgba(236, 72, 153, 0.18)", amp: 76, freq: 0.0021, speed: 0.00055, yFrac: 0.44, thickness: 118, phase: 0.0 },
-      { colorA: "rgba(236, 72, 153, 0.17)", colorB: "rgba(255, 255, 255, 0.11)", colorC: "rgba(34, 211, 238, 0.19)", amp: 58, freq: 0.0027, speed: -0.00042, yFrac: 0.52, thickness: 74, phase: 1.7 },
-      { colorA: "rgba(255, 255, 255, 0.14)", colorB: "rgba(34, 211, 238, 0.12)", colorC: "rgba(192, 132, 252, 0.15)", amp: 44, freq: 0.0032, speed: 0.00068, yFrac: 0.47, thickness: 30, phase: 3.1 },
+      { colorA: "rgba(34, 211, 238, 0.28)", colorB: "rgba(59, 130, 246, 0.22)", colorC: "rgba(236, 72, 153, 0.26)", amp: 82, freq: 0.0021, speed: 0.00055, yFrac: 0.44, thickness: 128, phase: 0.0 },
+      { colorA: "rgba(236, 72, 153, 0.24)", colorB: "rgba(255, 255, 255, 0.16)", colorC: "rgba(34, 211, 238, 0.26)", amp: 64, freq: 0.0027, speed: -0.00042, yFrac: 0.52, thickness: 84, phase: 1.7 },
+      { colorA: "rgba(255, 255, 255, 0.20)", colorB: "rgba(34, 211, 238, 0.18)", colorC: "rgba(192, 132, 252, 0.22)", amp: 48, freq: 0.0032, speed: 0.00068, yFrac: 0.47, thickness: 36, phase: 3.1 },
     ];
 
     const draw = (time: number) => {

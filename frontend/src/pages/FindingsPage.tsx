@@ -75,14 +75,13 @@ export function FindingsPage() {
     runSweep();
   }, []);
 
-  // Concept 03 side-by-side luminous comparison bars (static historical report values)
+  // Side-by-side luminous comparison bars (static historical report values)
   const paradoxCoefBars = useMemo<PlotlyTrace[]>(
     () => [
       {
         type: "bar",
         x: ["NE", "GD"],
         y: [0.0188, 100],
-        text: ["0.0188%", "100%"],
         marker: { color: [NE_COLOR, GD_COLOR] },
         showlegend: false,
         hovertemplate: "%{x}: %{y}% coefficient error (historical)<extra></extra>",
@@ -97,7 +96,6 @@ export function FindingsPage() {
         type: "bar",
         x: ["NE", "GD"],
         y: [0.53682, 0.53679],
-        text: ["0.53682", "0.53679"],
         marker: { color: [NE_COLOR, GD_COLOR] },
         showlegend: false,
         hovertemplate: "%{x}: %{y:.5f} Test RMSE (historical)<extra></extra>",
@@ -424,18 +422,22 @@ export function FindingsPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <PlotlyChart
                 data={sweepCoefTraces}
-                height={310}
+                height={330}
                 layout={{
                   title: { text: "Coefficient Relative Error (%) vs. (1 − ρ)", font: { size: 12, color: "#F8FAFC" } },
+                  margin: { l: 58, r: 18, t: 62, b: 48 },
+                  legend: { orientation: "h", x: 0, y: 1.13 },
                   xaxis: { title: { text: "1 − ρ (log scale; smaller = stronger dependence)", font: { size: 10, color: "#94A3B8" } }, type: "log" },
                   yaxis: { title: { text: "Relative Coefficient Error (%, log)", font: { size: 10, color: "#94A3B8" } }, type: "log" },
                 }}
               />
               <PlotlyChart
                 data={sweepRmseTraces}
-                height={310}
+                height={330}
                 layout={{
                   title: { text: "Held-Out Test RMSE vs. (1 − ρ)", font: { size: 12, color: "#F8FAFC" } },
+                  margin: { l: 58, r: 18, t: 62, b: 48 },
+                  legend: { orientation: "h", x: 0, y: 1.13 },
                   xaxis: { title: { text: "1 − ρ (log scale)", font: { size: 10, color: "#94A3B8" } }, type: "log" },
                   yaxis: { title: { text: "Test RMSE", font: { size: 10, color: "#94A3B8" } } },
                 }}
