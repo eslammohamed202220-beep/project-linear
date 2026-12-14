@@ -38,6 +38,8 @@ async def lifespan(_: FastAPI):
     yield
 
 
+config.ensure_directories()
+
 app = FastAPI(title="PROJECT LINEAR API", version=__version__, lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
