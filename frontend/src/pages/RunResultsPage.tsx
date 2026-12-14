@@ -142,7 +142,7 @@ export function RunResultsPage() {
         name: `Extended Diagnostic (${gd.extended.updates.toLocaleString()} updates)`,
         x: gd.extended.loss_history.iterations,
         y: gd.extended.loss_history.loss,
-        line: { color: "#A78BFA", width: 1.8, dash: "dash" },
+        line: { color: "#22D3EE", width: 1.8, dash: "dash" },
       });
     }
     return traces;
@@ -222,7 +222,7 @@ export function RunResultsPage() {
   if (error || !record) {
     return (
       <div className="space-y-4">
-        <Link to="/results" className="inline-flex items-center gap-1.5 text-xs text-[#A78BFA]">
+        <Link to="/results" className="inline-flex items-center gap-1.5 text-xs text-[#22D3EE]">
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Results Explorer
         </Link>
         <ErrorBanner title="Could not load run" message={error ?? "Run not found."} onRetry={load} />
@@ -246,23 +246,23 @@ export function RunResultsPage() {
   return (
     <div className="space-y-6">
       {/* Top breadcrumb & actions */}
-      <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-[#292642] pb-5">
+      <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-white/12 pb-5">
         <div className="space-y-2">
           <Link
             to="/results"
-            className="inline-flex items-center gap-1.5 text-xs text-[#A78BFA] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs text-[#22D3EE] hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Results Explorer
           </Link>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-bold text-[#F5F3FF]">{record.dataset.name}</h1>
+            <h1 className="text-2xl font-bold text-[#F8FAFC]">{record.dataset.name}</h1>
             <Badge tone="purple">{record.label}</Badge>
             <Badge tone="neutral">{record.config.scaling}</Badge>
             {!record.identifiability.unique && (
               <Badge tone="warning">Not uniquely identifiable</Badge>
             )}
           </div>
-          <p className="font-mono text-xs text-[#A5A6BE]">
+          <p className="font-mono text-xs text-slate-400">
             {record.run_id} · {fmtDate(record.created_at)} · {record.split.n_train} train /{" "}
             {record.split.n_test} test · seed {record.config.seed} · α={record.config.learning_rate}{" "}
             · {record.config.updates.toLocaleString()} updates
@@ -272,20 +272,20 @@ export function RunResultsPage() {
         <div className="flex flex-wrap items-center gap-2">
           <a
             href={api.predictionsCsvUrl(record.run_id)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#292642] bg-[#101329] px-3 py-1.5 text-xs text-[#F5F3FF] hover:border-[#8055F6]/50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.05] px-3 py-1.5 text-xs text-[#F8FAFC] hover:border-cyan-400/40"
           >
-            <Download className="h-3.5 w-3.5 text-[#A78BFA]" /> Predictions CSV
+            <Download className="h-3.5 w-3.5 text-[#22D3EE]" /> Predictions CSV
           </a>
           <button
             type="button"
             onClick={downloadJson}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#292642] bg-[#101329] px-3 py-1.5 text-xs text-[#F5F3FF] hover:border-[#8055F6]/50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.05] px-3 py-1.5 text-xs text-[#F8FAFC] hover:border-cyan-400/40"
           >
-            <FileJson className="h-3.5 w-3.5 text-[#A78BFA]" /> Full JSON
+            <FileJson className="h-3.5 w-3.5 text-[#22D3EE]" /> Full JSON
           </button>
           <Link
             to={`/experiment?dataset=${encodeURIComponent(record.dataset.id)}`}
-            className="neon-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold text-white"
+            className="pearl-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold"
           >
             <FlaskConical className="h-3.5 w-3.5" /> Re-run in Lab
           </Link>
@@ -296,19 +296,19 @@ export function RunResultsPage() {
       {record.interpretation?.different_coefficients_similar_predictions && (
         <div className="lab-panel-accent p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-mono uppercase tracking-wider text-[#A78BFA]">
+            <p className="text-[11px] font-mono uppercase tracking-wider text-[#22D3EE]">
               Observed in this run
             </p>
-            <h2 className="text-base font-semibold text-[#F5F3FF]">
+            <h2 className="text-base font-semibold text-[#F8FAFC]">
               Different coefficients can produce almost identical predictions.
             </h2>
-            <p className="mt-1 text-xs text-[#A5A6BE]">
+            <p className="mt-1 text-xs text-slate-400">
               NE and GD coefficient vectors differ by{" "}
-              <span className="font-mono text-[#F5F3FF]">
+              <span className="font-mono text-[#F8FAFC]">
                 {fmtPercentFromRatio(record.interpretation.coefficient_gap_relative)}
               </span>{" "}
               relative norm, yet their held-out test predictions differ by only{" "}
-              <span className="font-mono text-[#F5F3FF]">
+              <span className="font-mono text-[#F8FAFC]">
                 {fmtNum(record.interpretation.prediction_gap_rmse, 5)}
               </span>{" "}
               RMSE. This is especially relevant when features are nearly dependent.
@@ -324,11 +324,11 @@ export function RunResultsPage() {
 
       {/* Side-by-side Core Metrics Table */}
       <section className="lab-panel overflow-x-auto">
-        <div className="px-5 py-3.5 border-b border-[#292642] flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold text-[#F5F3FF]">
+        <div className="px-5 py-3.5 border-b border-white/12 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-[#F8FAFC]">
             Core Metrics (Coefficient Accuracy Separated from Prediction Quality)
           </h2>
-          <span className="font-mono text-[11px] text-[#A5A6BE]">
+          <span className="font-mono text-[11px] text-slate-400">
             κ(X) = {fmtNum(record.conditioning.condition_X, 3)} · κ(XᵀX) ={" "}
             {fmtNum(record.conditioning.condition_XTX, 3)} · rank {record.identifiability.numerical_rank}/
             {record.identifiability.coefficients}
@@ -336,93 +336,93 @@ export function RunResultsPage() {
         </div>
 
         <table className="w-full text-left text-xs tabular-nums">
-          <thead className="bg-[#0B0E20] border-b border-[#292642] text-[#A5A6BE]">
+          <thead className="bg-white/[0.04] border-b border-white/12 text-slate-400">
             <tr>
               <th className="py-2.5 px-5">Metric</th>
-              <th className="py-2.5 px-4 text-right text-[#C6C5FF]">Normal Equations</th>
-              <th className="py-2.5 px-4 text-right text-[#E5D6FF]">Batch Gradient Descent</th>
-              <th className="py-2.5 px-5 text-right text-[#A5A6BE]">Reference (Diagnostic)</th>
+              <th className="py-2.5 px-4 text-right text-[#A5F3FC]">Normal Equations</th>
+              <th className="py-2.5 px-4 text-right text-[#FBCFE8]">Batch Gradient Descent</th>
+              <th className="py-2.5 px-5 text-right text-slate-400">Reference (Diagnostic)</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#292642]/60 font-mono">
+          <tbody className="divide-y divide-white/10 font-mono">
             <tr>
-              <td className="py-2.5 px-5 font-sans text-[#A5A6BE]">Status</td>
+              <td className="py-2.5 px-5 font-sans text-slate-400">Status</td>
               <td className="py-2.5 px-4 text-right font-sans">
                 <StatusPill status={ne?.status} />
               </td>
               <td className="py-2.5 px-4 text-right font-sans">
                 <StatusPill status={gd?.status} />
               </td>
-              <td className="py-2.5 px-5 text-right font-sans text-[11px] text-[#A5A6BE]">
+              <td className="py-2.5 px-5 text-right font-sans text-[11px] text-slate-400">
                 {record.reference.unique ? "Unique reference" : "Min-norm (nonunique)"}
               </td>
             </tr>
             <tr>
-              <td className="py-2.5 px-5 font-sans text-[#F5F3FF]">
+              <td className="py-2.5 px-5 font-sans text-[#F8FAFC]">
                 Coefficient Relative Error ({record.coordinate_system})
               </td>
-              <td className="py-2.5 px-4 text-right text-[#F5F3FF] font-semibold">
+              <td className="py-2.5 px-4 text-right text-[#F8FAFC] font-semibold">
                 {ne?.status !== "completed"
                   ? "N/A"
                   : ne.coefficient_error_status === "not_uniquely_identifiable"
                     ? "Not uniquely identifiable"
                     : fmtPercentFromRatio(ne.metrics?.relative_coefficient_error)}
               </td>
-              <td className="py-2.5 px-4 text-right text-[#F5F3FF] font-semibold">
+              <td className="py-2.5 px-4 text-right text-[#F8FAFC] font-semibold">
                 {gd?.status !== "completed"
                   ? "N/A"
                   : gd.coefficient_error_status === "not_uniquely_identifiable"
                     ? "Not uniquely identifiable"
                     : fmtPercentFromRatio(gd.metrics?.relative_coefficient_error)}
               </td>
-              <td className="py-2.5 px-5 text-right text-[#A5A6BE]">—</td>
+              <td className="py-2.5 px-5 text-right text-slate-400">—</td>
             </tr>
             <tr>
-              <td className="py-2.5 px-5 font-sans text-[#A5A6BE]">Training MSE</td>
+              <td className="py-2.5 px-5 font-sans text-slate-400">Training MSE</td>
               <td className="py-2.5 px-4 text-right">{fmtNum(ne?.metrics?.train_mse, 5)}</td>
               <td className="py-2.5 px-4 text-right">{fmtNum(gd?.metrics?.train_mse, 5)}</td>
-              <td className="py-2.5 px-5 text-right text-[#A5A6BE]">
+              <td className="py-2.5 px-5 text-right text-slate-400">
                 {fmtNum(record.reference.train_mse, 5)}
               </td>
             </tr>
             <tr>
-              <td className="py-2.5 px-5 font-sans text-[#A5A6BE]">Final Gradient Norm</td>
+              <td className="py-2.5 px-5 font-sans text-slate-400">Final Gradient Norm</td>
               <td className="py-2.5 px-4 text-right">{fmtNum(ne?.metrics?.gradient_norm, 4)}</td>
               <td className="py-2.5 px-4 text-right">{fmtNum(gd?.metrics?.gradient_norm, 4)}</td>
-              <td className="py-2.5 px-5 text-right text-[#A5A6BE]">—</td>
+              <td className="py-2.5 px-5 text-right text-slate-400">—</td>
             </tr>
             <tr>
-              <td className="py-2.5 px-5 font-sans text-[#F5F3FF]">Test RMSE</td>
-              <td className="py-2.5 px-4 text-right text-[#F5F3FF] font-semibold">
+              <td className="py-2.5 px-5 font-sans text-[#F8FAFC]">Test RMSE</td>
+              <td className="py-2.5 px-4 text-right text-[#F8FAFC] font-semibold">
                 {fmtNum(ne?.metrics?.test_rmse, 5)}
               </td>
-              <td className="py-2.5 px-4 text-right text-[#F5F3FF] font-semibold">
+              <td className="py-2.5 px-4 text-right text-[#F8FAFC] font-semibold">
                 {fmtNum(gd?.metrics?.test_rmse, 5)}
               </td>
-              <td className="py-2.5 px-5 text-right text-[#A5A6BE]">
+              <td className="py-2.5 px-5 text-right text-slate-400">
                 {fmtNum(record.reference.test_rmse, 5)} (baseline {fmtNum(record.baseline_rmse, 4)})
               </td>
             </tr>
             <tr>
-              <td className="py-2.5 px-5 font-sans text-[#A5A6BE]">Test MSE</td>
+              <td className="py-2.5 px-5 font-sans text-slate-400">Test MSE</td>
               <td className="py-2.5 px-4 text-right">{fmtNum(ne?.metrics?.test_mse, 5)}</td>
               <td className="py-2.5 px-4 text-right">{fmtNum(gd?.metrics?.test_mse, 5)}</td>
-              <td className="py-2.5 px-5 text-right text-[#A5A6BE]">—</td>
+              <td className="py-2.5 px-5 text-right text-slate-400">—</td>
             </tr>
             <tr>
-              <td className="py-2.5 px-5 font-sans text-[#A5A6BE]">Test MAE</td>
+              <td className="py-2.5 px-5 font-sans text-slate-400">Test MAE</td>
               <td className="py-2.5 px-4 text-right">{fmtNum(ne?.metrics?.test_mae, 5)}</td>
               <td className="py-2.5 px-4 text-right">{fmtNum(gd?.metrics?.test_mae, 5)}</td>
-              <td className="py-2.5 px-5 text-right text-[#A5A6BE]">—</td>
+              <td className="py-2.5 px-5 text-right text-slate-400">—</td>
             </tr>
             <tr>
-              <td className="py-2.5 px-5 font-sans text-[#A5A6BE]">Test R²</td>
+              <td className="py-2.5 px-5 font-sans text-slate-400">Test R²</td>
               <td className="py-2.5 px-4 text-right">{fmtNum(ne?.metrics?.test_r2, 5)}</td>
               <td className="py-2.5 px-4 text-right">{fmtNum(gd?.metrics?.test_r2, 5)}</td>
-              <td className="py-2.5 px-5 text-right text-[#A5A6BE]">—</td>
+              <td className="py-2.5 px-5 text-right text-slate-400">—</td>
             </tr>
             <tr>
-              <td className="py-2.5 px-5 font-sans text-[#A5A6BE]">
+              <td className="py-2.5 px-5 font-sans text-slate-400">
                 RMSE vs. Reference Predictions
               </td>
               <td className="py-2.5 px-4 text-right">
@@ -431,10 +431,10 @@ export function RunResultsPage() {
               <td className="py-2.5 px-4 text-right">
                 {fmtNum(gd?.metrics?.prediction_difference_rmse, 5)}
               </td>
-              <td className="py-2.5 px-5 text-right text-[#A5A6BE]">0</td>
+              <td className="py-2.5 px-5 text-right text-slate-400">0</td>
             </tr>
             <tr>
-              <td className="py-2.5 px-5 font-sans text-[#A5A6BE]">
+              <td className="py-2.5 px-5 font-sans text-slate-400">
                 Solver Median Runtime ({record.config.timing_repeats} repeats)
               </td>
               <td className="py-2.5 px-4 text-right">
@@ -447,10 +447,10 @@ export function RunResultsPage() {
                   ? `${fmtMs(gd.timing.median_ms)} (stopped)`
                   : fmtMs(gd?.timing.median_ms)}
               </td>
-              <td className="py-2.5 px-5 text-right text-[#A5A6BE]">Not timed</td>
+              <td className="py-2.5 px-5 text-right text-slate-400">Not timed</td>
             </tr>
             <tr>
-              <td className="py-2.5 px-5 font-sans text-[#A5A6BE]">
+              <td className="py-2.5 px-5 font-sans text-slate-400">
                 Extra Traced Peak Allocation (tracemalloc)
               </td>
               <td className="py-2.5 px-4 text-right">
@@ -459,7 +459,7 @@ export function RunResultsPage() {
               <td className="py-2.5 px-4 text-right">
                 {fmtMib(gd?.timing.extra_traced_peak_mib)}
               </td>
-              <td className="py-2.5 px-5 text-right text-[#A5A6BE]">—</td>
+              <td className="py-2.5 px-5 text-right text-slate-400">—</td>
             </tr>
           </tbody>
         </table>
@@ -483,7 +483,7 @@ export function RunResultsPage() {
 
       {/* 4 REQUIRED TABS */}
       <section className="lab-panel-accent p-5 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#292642] pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-3">
           <div className="flex flex-wrap gap-1.5" role="tablist">
             {(
               [
@@ -501,8 +501,8 @@ export function RunResultsPage() {
                 onClick={() => setTab(k)}
                 className={`rounded-lg px-3.5 py-1.5 text-xs font-medium border transition-colors ${
                   tab === k
-                    ? "border-[#8055F6] bg-[#8055F6]/25 text-[#F5F3FF]"
-                    : "border-[#292642] bg-[#0B0E20] text-[#A5A6BE] hover:text-[#F5F3FF]"
+                    ? "border-white/30 bg-white/15 text-[#F8FAFC]"
+                    : "border-white/12 bg-white/[0.04] text-slate-400 hover:text-[#F8FAFC]"
                 }`}
               >
                 {label}
@@ -514,7 +514,7 @@ export function RunResultsPage() {
             <button
               type="button"
               onClick={() => setShowRawUnits((v) => !v)}
-              className="rounded-md border border-[#292642] bg-[#0B0E20] px-3 py-1 text-xs text-[#D6C7FF] hover:border-[#8055F6]"
+              className="rounded-md border border-white/12 bg-white/[0.04] px-3 py-1 text-xs text-cyan-200 hover:border-cyan-400/50"
             >
               {showRawUnits
                 ? "Show Standardized Coordinates"
@@ -526,7 +526,7 @@ export function RunResultsPage() {
         {/* TAB: PREDICTIONS */}
         {tab === "predictions" && (
           <div className="space-y-3">
-            <p className="text-xs text-[#A5A6BE]">
+            <p className="text-xs text-slate-400">
               Held-out test set actual vs. predicted values on the shared split (
               {record.split.n_test.toLocaleString()} test rows
               {record.charts.sampled ? ", downsampled for plotting; metrics use every row" : ""}).
@@ -535,8 +535,8 @@ export function RunResultsPage() {
               data={predictionTraces}
               height={390}
               layout={{
-                xaxis: { title: { text: `Actual ${record.target_column}`, font: { size: 11, color: "#A5A6BE" } } },
-                yaxis: { title: { text: `Predicted ${record.target_column}`, font: { size: 11, color: "#A5A6BE" } } },
+                xaxis: { title: { text: `Actual ${record.target_column}`, font: { size: 11, color: "#94A3B8" } } },
+                yaxis: { title: { text: `Predicted ${record.target_column}`, font: { size: 11, color: "#94A3B8" } } },
               }}
             />
           </div>
@@ -546,11 +546,11 @@ export function RunResultsPage() {
         {tab === "coefficients" && (
           <div className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="text-[#A5A6BE]">
+              <span className="text-slate-400">
                 Coordinate system:{" "}
-                <strong className="text-[#F5F3FF]">{coordLabel}</strong>
+                <strong className="text-[#F8FAFC]">{coordLabel}</strong>
               </span>
-              <span className="font-mono text-[11px] text-[#A5A6BE]">
+              <span className="font-mono text-[11px] text-slate-400">
                 Reference: {record.reference.kind}
               </span>
             </div>
@@ -561,22 +561,22 @@ export function RunResultsPage() {
                 height={310}
                 layout={{
                   barmode: "group",
-                  yaxis: { title: { text: "Coefficient value", font: { size: 11, color: "#A5A6BE" } } },
+                  yaxis: { title: { text: "Coefficient value", font: { size: 11, color: "#94A3B8" } } },
                 }}
               />
             )}
 
-            <div className="overflow-x-auto rounded-lg border border-[#292642]">
+            <div className="overflow-x-auto rounded-lg border border-white/12">
               <table className="w-full text-left text-xs font-mono tabular-nums">
-                <thead className="bg-[#0B0E20] border-b border-[#292642] text-[#A5A6BE]">
+                <thead className="bg-white/[0.04] border-b border-white/12 text-slate-400">
                   <tr>
                     <th className="py-2 px-4 font-sans">Term</th>
-                    <th className="py-2 px-4 text-right text-[#C6C5FF]">Normal Equations</th>
-                    <th className="py-2 px-4 text-right text-[#E5D6FF]">Gradient Descent</th>
+                    <th className="py-2 px-4 text-right text-[#A5F3FC]">Normal Equations</th>
+                    <th className="py-2 px-4 text-right text-[#FBCFE8]">Gradient Descent</th>
                     <th className="py-2 px-4 text-right">Reference</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#292642]/50">
+                <tbody className="divide-y divide-white/10">
                   {record.coefficient_names.map((name, i) => {
                     const neVals = showRawUnits ? ne?.coefficients_raw_units : ne?.coefficients;
                     const gdVals = showRawUnits ? gd?.coefficients_raw_units : gd?.coefficients;
@@ -585,14 +585,14 @@ export function RunResultsPage() {
                       : record.reference.coefficients;
                     return (
                       <tr key={name}>
-                        <td className="py-2 px-4 text-[#F5F3FF]">{name}</td>
+                        <td className="py-2 px-4 text-[#F8FAFC]">{name}</td>
                         <td className="py-2 px-4 text-right">
                           {neVals ? fmtNum(neVals[i], 6) : "N/A"}
                         </td>
                         <td className="py-2 px-4 text-right">
                           {gdVals ? fmtNum(gdVals[i], 6) : "N/A"}
                         </td>
-                        <td className="py-2 px-4 text-right text-[#A5A6BE]">
+                        <td className="py-2 px-4 text-right text-slate-400">
                           {fmtNum(refVals[i], 6)}
                         </td>
                       </tr>
@@ -618,30 +618,30 @@ export function RunResultsPage() {
                 data={lossTraces}
                 height={360}
                 layout={{
-                  xaxis: { title: { text: "Gradient Descent Update #", font: { size: 11, color: "#A5A6BE" } } },
-                  yaxis: { title: { text: "Training MSE (log scale)", font: { size: 11, color: "#A5A6BE" } }, type: "log" },
+                  xaxis: { title: { text: "Gradient Descent Update #", font: { size: 11, color: "#94A3B8" } } },
+                  yaxis: { title: { text: "Training MSE (log scale)", font: { size: 11, color: "#94A3B8" } }, type: "log" },
                 }}
               />
             ) : (
-              <p className="text-xs text-[#A5A6BE]">
+              <p className="text-xs text-slate-400">
                 No Gradient Descent loss history was recorded for this run.
               </p>
             )}
 
             {gd?.extended && (
-              <div className="rounded-lg border border-[#8055F6]/40 bg-[#0B0E20] p-4 text-xs space-y-2">
+              <div className="rounded-lg border border-cyan-400/35 bg-white/[0.04] p-4 text-xs space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-semibold text-[#D6C7FF]">{gd.extended.label}</span>
+                  <span className="font-semibold text-cyan-200">{gd.extended.label}</span>
                   <StatusPill status={gd.extended.status} />
                 </div>
                 {gd.extended.status === "completed" && gd.extended.metrics ? (
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono tabular-nums pt-1">
                     <div>
-                      <span className="block text-[10px] text-[#A5A6BE]">Updates</span>
+                      <span className="block text-[10px] text-slate-400">Updates</span>
                       <span>{gd.extended.updates.toLocaleString()}</span>
                     </div>
                     <div>
-                      <span className="block text-[10px] text-[#A5A6BE]">Coeff. Error</span>
+                      <span className="block text-[10px] text-slate-400">Coeff. Error</span>
                       <span>
                         {record.identifiability.unique
                           ? fmtPercentFromRatio(gd.extended.metrics.relative_coefficient_error)
@@ -649,11 +649,11 @@ export function RunResultsPage() {
                       </span>
                     </div>
                     <div>
-                      <span className="block text-[10px] text-[#A5A6BE]">Test RMSE</span>
+                      <span className="block text-[10px] text-slate-400">Test RMSE</span>
                       <span>{fmtNum(gd.extended.metrics.test_rmse, 5)}</span>
                     </div>
                     <div>
-                      <span className="block text-[10px] text-[#A5A6BE]">Gradient Norm</span>
+                      <span className="block text-[10px] text-slate-400">Gradient Norm</span>
                       <span>{fmtNum(gd.extended.metrics.gradient_norm, 4)}</span>
                     </div>
                   </div>
@@ -672,19 +672,19 @@ export function RunResultsPage() {
               data={residualCharts.scatterTraces}
               height={340}
               layout={{
-                title: { text: "Residuals (ŷ − y) vs. Predicted", font: { size: 12, color: "#F5F3FF" } },
-                xaxis: { title: { text: "Predicted ŷ", font: { size: 11, color: "#A5A6BE" } } },
-                yaxis: { title: { text: "Residual", font: { size: 11, color: "#A5A6BE" } } },
+                title: { text: "Residuals (ŷ − y) vs. Predicted", font: { size: 12, color: "#F8FAFC" } },
+                xaxis: { title: { text: "Predicted ŷ", font: { size: 11, color: "#94A3B8" } } },
+                yaxis: { title: { text: "Residual", font: { size: 11, color: "#94A3B8" } } },
               }}
             />
             <PlotlyChart
               data={residualCharts.histTraces}
               height={340}
               layout={{
-                title: { text: "Residual Distribution", font: { size: 12, color: "#F5F3FF" } },
+                title: { text: "Residual Distribution", font: { size: 12, color: "#F8FAFC" } },
                 barmode: "overlay",
-                xaxis: { title: { text: "Residual (ŷ − y)", font: { size: 11, color: "#A5A6BE" } } },
-                yaxis: { title: { text: "Count", font: { size: 11, color: "#A5A6BE" } } },
+                xaxis: { title: { text: "Residual (ŷ − y)", font: { size: 11, color: "#94A3B8" } } },
+                yaxis: { title: { text: "Count", font: { size: 11, color: "#94A3B8" } } },
               }}
             />
           </div>
@@ -694,24 +694,24 @@ export function RunResultsPage() {
       {/* Reproducibility & Environment Footer */}
       <section className="lab-panel p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
         <div className="space-y-1.5">
-          <h3 className="font-semibold text-[#F5F3FF]">Reproducibility Record</h3>
-          <p className="font-mono text-[11px] text-[#A5A6BE]">
+          <h3 className="font-semibold text-[#F8FAFC]">Reproducibility Record</h3>
+          <p className="font-mono text-[11px] text-slate-400">
             Split: {record.config.split_method}
           </p>
-          <p className="font-mono text-[11px] text-[#A5A6BE]">
+          <p className="font-mono text-[11px] text-slate-400">
             Preprocessing: {record.preprocessing.fitted_on}
           </p>
-          <p className="font-mono text-[11px] text-[#A5A6BE]">
+          <p className="font-mono text-[11px] text-slate-400">
             Reference: {record.reference.kind}
           </p>
         </div>
         <div className="space-y-1.5">
-          <h3 className="font-semibold text-[#F5F3FF]">Runtime Environment</h3>
-          <p className="font-mono text-[11px] text-[#A5A6BE]">
+          <h3 className="font-semibold text-[#F8FAFC]">Runtime Environment</h3>
+          <p className="font-mono text-[11px] text-slate-400">
             Python {record.environment.python} · NumPy {record.environment.numpy} · BLAS threads ={" "}
             {record.environment.blas_threads}
           </p>
-          <p className="font-mono text-[11px] text-[#A5A6BE]">
+          <p className="font-mono text-[11px] text-slate-400">
             Platform: {record.environment.platform}
           </p>
         </div>

@@ -23,7 +23,7 @@ export function MathBlock({ tex, display = false, className = "" }: MathBlockPro
   if (display) {
     return (
       <div
-        className={`overflow-x-auto text-[#F5F3FF] ${className}`}
+        className={`my-2 overflow-x-auto rounded-xl border border-white/12 bg-black/45 px-4 py-2 text-[#F8FAFC] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] ${className}`}
         dangerouslySetInnerHTML={{ __html: html }}
       />
     );

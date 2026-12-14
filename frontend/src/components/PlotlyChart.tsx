@@ -2,45 +2,45 @@ import { useEffect, useRef } from "react";
 import Plotly from "plotly.js-dist-min";
 import type { PlotlyConfig, PlotlyLayout, PlotlyTrace } from "plotly.js-dist-min";
 
-export const NE_COLOR = "#7775FF";
-export const GD_COLOR = "#B18BFF";
-export const REF_COLOR = "#E2E0FF";
-export const DATA_TRAIN_COLOR = "rgba(167, 139, 250, 0.55)";
-export const DATA_TEST_COLOR = "#F5F3FF";
+export const NE_COLOR = "#22D3EE";
+export const GD_COLOR = "#EC4899";
+export const REF_COLOR = "#F8FAFC";
+export const DATA_TRAIN_COLOR = "rgba(148, 163, 184, 0.55)";
+export const DATA_TEST_COLOR = "#FFFFFF";
 
 const BASE_LAYOUT: PlotlyLayout = {
   paper_bgcolor: "rgba(0,0,0,0)",
-  plot_bgcolor: "rgba(8, 10, 24, 0.55)",
+  plot_bgcolor: "rgba(3, 5, 12, 0.48)",
   font: {
-    family: "Inter, system-ui, sans-serif",
-    color: "#A5A6BE",
+    family: "Plus Jakarta Sans, system-ui, sans-serif",
+    color: "#94A3B8",
     size: 12,
   },
   margin: { l: 58, r: 22, t: 36, b: 48 },
   hovermode: "closest",
   hoverlabel: {
-    bgcolor: "#141833",
-    bordercolor: "#8055F6",
-    font: { family: "JetBrains Mono, monospace", size: 11, color: "#F5F3FF" },
+    bgcolor: "rgba(8, 11, 22, 0.94)",
+    bordercolor: "#22D3EE",
+    font: { family: "JetBrains Mono, monospace", size: 11, color: "#F8FAFC" },
   },
   legend: {
     orientation: "h",
     x: 0,
     y: 1.12,
     bgcolor: "rgba(0,0,0,0)",
-    font: { size: 12, color: "#F5F3FF" },
+    font: { size: 12, color: "#F8FAFC" },
   },
   xaxis: {
-    gridcolor: "rgba(41, 38, 66, 0.75)",
-    zerolinecolor: "rgba(165, 166, 190, 0.22)",
-    linecolor: "#292642",
-    tickfont: { family: "JetBrains Mono, monospace", size: 11, color: "#A5A6BE" },
+    gridcolor: "rgba(255, 255, 255, 0.08)",
+    zerolinecolor: "rgba(255, 255, 255, 0.16)",
+    linecolor: "rgba(255, 255, 255, 0.14)",
+    tickfont: { family: "JetBrains Mono, monospace", size: 11, color: "#94A3B8" },
   },
   yaxis: {
-    gridcolor: "rgba(41, 38, 66, 0.75)",
-    zerolinecolor: "rgba(165, 166, 190, 0.22)",
-    linecolor: "#292642",
-    tickfont: { family: "JetBrains Mono, monospace", size: 11, color: "#A5A6BE" },
+    gridcolor: "rgba(255, 255, 255, 0.08)",
+    zerolinecolor: "rgba(255, 255, 255, 0.16)",
+    linecolor: "rgba(255, 255, 255, 0.14)",
+    tickfont: { family: "JetBrains Mono, monospace", size: 11, color: "#94A3B8" },
   },
 };
 

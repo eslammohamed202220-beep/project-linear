@@ -185,14 +185,14 @@ export function FindingsPage() {
       <section className="space-y-6">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#A78BFA]">
+            <span className="text-[11px] font-mono uppercase tracking-widest text-[#22D3EE]">
               Key Scientific Finding
             </span>
             <Badge tone="warning">Historical Report Values · Near-Dependent Standardized</Badge>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06] text-[#F5F3FF]">
+          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06] text-[#F8FAFC]">
             <span className="block">Different Coefficients.</span>
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#8B7BFF] via-[#A78BFA] to-[#C4A7FF]">
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#22D3EE] via-[#F8FAFC] to-[#EC4899]">
               Almost Identical Predictions.
             </span>
           </h1>
@@ -203,10 +203,10 @@ export function FindingsPage() {
           <div className="lab-panel-accent p-5">
             <div className="flex items-center justify-between mb-1">
               <div>
-                <h2 className="text-sm font-semibold text-[#F5F3FF]">
+                <h2 className="text-sm font-semibold text-[#F8FAFC]">
                   Coefficient Error (% · Log Scale)
                 </h2>
-                <p className="text-xs text-[#A5A6BE]">
+                <p className="text-xs text-slate-400">
                   Logarithmic comparison · NE 0.0188% vs. GD 100%
                 </p>
               </div>
@@ -219,12 +219,12 @@ export function FindingsPage() {
                 yaxis: {
                   type: "log",
                   range: [-2.2, 2.5],
-                  title: { text: "Error (%)", font: { size: 10, color: "#A5A6BE" } },
+                  title: { text: "Error (%)", font: { size: 10, color: "#94A3B8" } },
                 },
                 margin: { l: 54, r: 20, t: 24, b: 36 },
                 annotations: [
-                  { x: "NE", y: Math.log10(0.0188), text: "0.0188%", yshift: 14, showarrow: false, font: { family: "JetBrains Mono, monospace", size: 12, color: "#F5F3FF" } },
-                  { x: "GD", y: Math.log10(100), text: "100%", yshift: 14, showarrow: false, font: { family: "JetBrains Mono, monospace", size: 12, color: "#F5F3FF" } },
+                  { x: "NE", y: Math.log10(0.0188), text: "0.0188%", yshift: 14, showarrow: false, font: { family: "JetBrains Mono, monospace", size: 12, color: "#F8FAFC" } },
+                  { x: "GD", y: Math.log10(100), text: "100%", yshift: 14, showarrow: false, font: { family: "JetBrains Mono, monospace", size: 12, color: "#F8FAFC" } },
                 ],
               }}
             />
@@ -233,8 +233,8 @@ export function FindingsPage() {
           <div className="lab-panel-accent p-5">
             <div className="flex items-center justify-between mb-1">
               <div>
-                <h2 className="text-sm font-semibold text-[#F5F3FF]">Held-Out Test RMSE</h2>
-                <p className="text-xs text-[#A5A6BE]">
+                <h2 className="text-sm font-semibold text-[#F8FAFC]">Held-Out Test RMSE</h2>
+                <p className="text-xs text-slate-400">
                   Prediction error on the exact same test rows · 0.53682 vs. 0.53679
                 </p>
               </div>
@@ -246,12 +246,12 @@ export function FindingsPage() {
               layout={{
                 yaxis: {
                   range: [0, 0.72],
-                  title: { text: "Test RMSE", font: { size: 10, color: "#A5A6BE" } },
+                  title: { text: "Test RMSE", font: { size: 10, color: "#94A3B8" } },
                 },
                 margin: { l: 54, r: 20, t: 24, b: 36 },
                 annotations: [
-                  { x: "NE", y: 0.53682, text: "0.53682", yshift: 14, showarrow: false, font: { family: "JetBrains Mono, monospace", size: 12, color: "#F5F3FF" } },
-                  { x: "GD", y: 0.53679, text: "0.53679", yshift: 14, showarrow: false, font: { family: "JetBrains Mono, monospace", size: 12, color: "#F5F3FF" } },
+                  { x: "NE", y: 0.53682, text: "0.53682", yshift: 14, showarrow: false, font: { family: "JetBrains Mono, monospace", size: 12, color: "#F8FAFC" } },
+                  { x: "GD", y: 0.53679, text: "0.53679", yshift: 14, showarrow: false, font: { family: "JetBrains Mono, monospace", size: 12, color: "#F8FAFC" } },
                 ],
               }}
             />
@@ -264,9 +264,9 @@ export function FindingsPage() {
             const Icon = pillar.icon;
             return (
               <div key={pillar.title} className="kpi-card p-5 space-y-2.5">
-                <Icon className="h-5 w-5 text-[#A78BFA]" />
-                <h3 className="text-sm font-semibold text-[#F5F3FF]">{pillar.title}</h3>
-                <p className="text-xs text-[#A5A6BE] leading-relaxed">{pillar.subtitle}</p>
+                <Icon className="h-5 w-5 text-[#22D3EE]" />
+                <h3 className="text-sm font-semibold text-[#F8FAFC]">{pillar.title}</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">{pillar.subtitle}</p>
               </div>
             );
           })}
@@ -276,18 +276,18 @@ export function FindingsPage() {
       {/* Why it happens: Geometry & Table 1 */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-6 lab-panel p-5 sm:p-6 space-y-3">
-          <h2 className="text-base font-semibold text-[#F5F3FF]">
+          <h2 className="text-base font-semibold text-[#F8FAFC]">
             Why Can a 99.97% Coefficient Gap Still Predict Almost Identically?
           </h2>
-          <p className="text-xs text-[#A5A6BE] leading-relaxed">
+          <p className="text-xs text-slate-400 leading-relaxed">
             Consider two nearly identical features (<MathBlock tex="x_1 = 10,\; x_2 = 10.000001" />)
             with two very different weight vectors: <MathBlock tex="(100, -95)" /> vs.{" "}
             <MathBlock tex="(2.5, 2.5)" />. Both sum to 5:
           </p>
           <MathBlock display tex="\hat{y}^* = 100(10) - 95(10.000001) = 49.999905" />
           <MathBlock display tex="\hat{y}_{\text{iter}} = 2.5(10) + 2.5(10.000001) = 50.0000025" />
-          <p className="text-xs text-[#A5A6BE] leading-relaxed">
-            Their predictions differ by just <code className="text-[#D6C7FF]">0.0000975</code>, yet
+          <p className="text-xs text-slate-400 leading-relaxed">
+            Their predictions differ by just <code className="text-cyan-200">0.0000975</code>, yet
             the relative coefficient distance is ~99.97%. Writing{" "}
             <MathBlock tex="d = \theta - \theta^*" />, a near-dependent matrix has flat directions
             where <MathBlock tex="\|d\|_2" /> is large while <MathBlock tex="\|Xd\|_2" /> is tiny.
@@ -295,24 +295,24 @@ export function FindingsPage() {
         </div>
 
         <div className="lg:col-span-6 lab-panel p-5 sm:p-6 space-y-3">
-          <h2 className="text-base font-semibold text-[#F5F3FF]">
+          <h2 className="text-base font-semibold text-[#F8FAFC]">
             Table 1 — Archived Standardized Summary
           </h2>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs tabular-nums">
-              <thead className="border-b border-[#292642] text-[#A5A6BE]">
+              <thead className="border-b border-white/12 text-slate-400">
                 <tr>
                   <th className="py-2 pr-3">Case</th>
-                  <th className="py-2 px-2 text-right text-[#C6C5FF]">NE Err %</th>
-                  <th className="py-2 px-2 text-right text-[#E5D6FF]">GD Err %</th>
+                  <th className="py-2 px-2 text-right text-[#A5F3FC]">NE Err %</th>
+                  <th className="py-2 px-2 text-right text-[#FBCFE8]">GD Err %</th>
                   <th className="py-2 px-2 text-right">NE RMSE</th>
                   <th className="py-2 pl-2 text-right">GD RMSE</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#292642]/50 font-mono">
+              <tbody className="divide-y divide-white/10 font-mono">
                 {benchmark.table_1.map((row) => (
                   <tr key={row.case}>
-                    <td className="py-2 pr-3 font-sans text-[#F5F3FF]">{row.case}</td>
+                    <td className="py-2 pr-3 font-sans text-[#F8FAFC]">{row.case}</td>
                     <td className="py-2 px-2 text-right">{fmtPercentValue(row.ne_error_pct)}</td>
                     <td className="py-2 px-2 text-right">{fmtPercentValue(row.gd_error_pct)}</td>
                     <td className="py-2 px-2 text-right">{row.ne_rmse}</td>
@@ -327,13 +327,13 @@ export function FindingsPage() {
 
       {/* Five documented findings */}
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-[#F5F3FF]">Five Evidence-Backed Discoveries</h2>
+        <h2 className="text-lg font-semibold text-[#F8FAFC]">Five Evidence-Backed Discoveries</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {benchmark.findings.map((f, idx) => (
             <div key={f.title} className="lab-panel p-4 space-y-2">
-              <span className="font-mono text-[11px] text-[#A78BFA]">Finding 0{idx + 1}</span>
-              <h3 className="text-sm font-semibold text-[#F5F3FF]">{f.title}</h3>
-              <p className="text-xs text-[#A5A6BE] leading-relaxed">{f.body}</p>
+              <span className="font-mono text-[11px] text-[#22D3EE]">Finding 0{idx + 1}</span>
+              <h3 className="text-sm font-semibold text-[#F8FAFC]">{f.title}</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">{f.body}</p>
             </div>
           ))}
         </div>
@@ -344,13 +344,13 @@ export function FindingsPage() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#A78BFA]" />
-              <h2 className="text-base font-semibold text-[#F5F3FF]">
+              <Sparkles className="h-4 w-4 text-[#22D3EE]" />
+              <h2 className="text-base font-semibold text-[#F8FAFC]">
                 Interactive Dependence Analysis (Controlled Synthetic Experiment)
               </h2>
               <Badge tone="purple">Live Backend Computation</Badge>
             </div>
-            <p className="mt-1 text-xs text-[#A5A6BE]">
+            <p className="mt-1 text-xs text-slate-400">
               Sweeps predictor dependence <MathBlock tex="\rho \in [0, 1]" /> on newly generated
               synthetic data. Correlation alone does not prove failure—observe how coefficient error
               diverges from test RMSE as <MathBlock tex="1 - \rho \to 0" />.
@@ -359,18 +359,18 @@ export function FindingsPage() {
 
           <div className="flex flex-wrap items-end gap-2.5 text-xs">
             <label className="space-y-1">
-              <span className="block text-[10px] text-[#A5A6BE]">Scaling</span>
+              <span className="block text-[10px] text-slate-400">Scaling</span>
               <select
                 value={scaling}
                 onChange={(e) => setScaling(e.target.value as ScalingMode)}
-                className="rounded-md border border-[#292642] bg-[#070918] px-2.5 py-1.5 text-[#F5F3FF]"
+                className="rounded-md border border-white/12 bg-black/60 px-2.5 py-1.5 text-[#F8FAFC]"
               >
                 <option value="standardized">Standardized</option>
                 <option value="raw">Raw</option>
               </select>
             </label>
             <label className="space-y-1">
-              <span className="block text-[10px] text-[#A5A6BE]">Noise σ</span>
+              <span className="block text-[10px] text-slate-400">Noise σ</span>
               <input
                 type="number"
                 step={0.1}
@@ -378,11 +378,11 @@ export function FindingsPage() {
                 max={10}
                 value={noiseSd}
                 onChange={(e) => setNoiseSd(Number(e.target.value))}
-                className="w-20 rounded-md border border-[#292642] bg-[#070918] px-2 py-1.5 font-mono text-[#F5F3FF]"
+                className="w-20 rounded-md border border-white/12 bg-black/60 px-2 py-1.5 font-mono text-[#F8FAFC]"
               />
             </label>
             <label className="space-y-1">
-              <span className="block text-[10px] text-[#A5A6BE]">GD Updates</span>
+              <span className="block text-[10px] text-slate-400">GD Updates</span>
               <input
                 type="number"
                 min={500}
@@ -390,24 +390,24 @@ export function FindingsPage() {
                 step={500}
                 value={updates}
                 onChange={(e) => setUpdates(Number(e.target.value))}
-                className="w-24 rounded-md border border-[#292642] bg-[#070918] px-2 py-1.5 font-mono text-[#F5F3FF]"
+                className="w-24 rounded-md border border-white/12 bg-black/60 px-2 py-1.5 font-mono text-[#F8FAFC]"
               />
             </label>
             <label className="space-y-1">
-              <span className="block text-[10px] text-[#A5A6BE]">Seed</span>
+              <span className="block text-[10px] text-slate-400">Seed</span>
               <input
                 type="number"
                 min={0}
                 value={seed}
                 onChange={(e) => setSeed(Number(e.target.value))}
-                className="w-20 rounded-md border border-[#292642] bg-[#070918] px-2 py-1.5 font-mono text-[#F5F3FF]"
+                className="w-20 rounded-md border border-white/12 bg-black/60 px-2 py-1.5 font-mono text-[#F8FAFC]"
               />
             </label>
             <button
               type="button"
               disabled={sweepBusy}
               onClick={runSweep}
-              className="neon-btn inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 font-semibold text-white disabled:opacity-50"
+              className="neon-btn inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 font-semibold disabled:opacity-50"
             >
               <Play className="h-3.5 w-3.5" />
               {sweepBusy ? "Running…" : "Recompute Sweep"}
@@ -426,39 +426,39 @@ export function FindingsPage() {
                 data={sweepCoefTraces}
                 height={310}
                 layout={{
-                  title: { text: "Coefficient Relative Error (%) vs. (1 − ρ)", font: { size: 12, color: "#F5F3FF" } },
-                  xaxis: { title: { text: "1 − ρ (log scale; smaller = stronger dependence)", font: { size: 10, color: "#A5A6BE" } }, type: "log" },
-                  yaxis: { title: { text: "Relative Coefficient Error (%, log)", font: { size: 10, color: "#A5A6BE" } }, type: "log" },
+                  title: { text: "Coefficient Relative Error (%) vs. (1 − ρ)", font: { size: 12, color: "#F8FAFC" } },
+                  xaxis: { title: { text: "1 − ρ (log scale; smaller = stronger dependence)", font: { size: 10, color: "#94A3B8" } }, type: "log" },
+                  yaxis: { title: { text: "Relative Coefficient Error (%, log)", font: { size: 10, color: "#94A3B8" } }, type: "log" },
                 }}
               />
               <PlotlyChart
                 data={sweepRmseTraces}
                 height={310}
                 layout={{
-                  title: { text: "Held-Out Test RMSE vs. (1 − ρ)", font: { size: 12, color: "#F5F3FF" } },
-                  xaxis: { title: { text: "1 − ρ (log scale)", font: { size: 10, color: "#A5A6BE" } }, type: "log" },
-                  yaxis: { title: { text: "Test RMSE", font: { size: 10, color: "#A5A6BE" } } },
+                  title: { text: "Held-Out Test RMSE vs. (1 − ρ)", font: { size: 12, color: "#F8FAFC" } },
+                  xaxis: { title: { text: "1 − ρ (log scale)", font: { size: 10, color: "#94A3B8" } }, type: "log" },
+                  yaxis: { title: { text: "Test RMSE", font: { size: 10, color: "#94A3B8" } } },
                 }}
               />
             </div>
 
-            <div className="overflow-x-auto rounded-lg border border-[#292642]">
+            <div className="overflow-x-auto rounded-lg border border-white/12">
               <table className="w-full text-left text-xs font-mono tabular-nums">
-                <thead className="bg-[#0B0E20] border-b border-[#292642] text-[#A5A6BE]">
+                <thead className="bg-white/[0.04] border-b border-white/12 text-slate-400">
                   <tr>
                     <th className="py-2 px-3">ρ</th>
                     <th className="py-2 px-3 text-right">κ(X)</th>
-                    <th className="py-2 px-3 text-right text-[#C6C5FF]">NE Coeff Err</th>
-                    <th className="py-2 px-3 text-right text-[#E5D6FF]">GD Coeff Err</th>
+                    <th className="py-2 px-3 text-right text-[#A5F3FC]">NE Coeff Err</th>
+                    <th className="py-2 px-3 text-right text-[#FBCFE8]">GD Coeff Err</th>
                     <th className="py-2 px-3 text-right">NE RMSE</th>
                     <th className="py-2 px-3 text-right">GD RMSE</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#292642]/50">
+                <tbody className="divide-y divide-white/10">
                   {sweep.rows.map((r) => (
                     <tr key={r.rho}>
-                      <td className="py-1.5 px-3 text-[#F5F3FF]">{r.rho}</td>
-                      <td className="py-1.5 px-3 text-right text-[#A5A6BE]">
+                      <td className="py-1.5 px-3 text-[#F8FAFC]">{r.rho}</td>
+                      <td className="py-1.5 px-3 text-right text-slate-400">
                         {fmtNum(r.condition_X, 2)}
                       </td>
                       <td className="py-1.5 px-3 text-right">

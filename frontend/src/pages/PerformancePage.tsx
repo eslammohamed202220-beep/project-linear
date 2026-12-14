@@ -160,14 +160,14 @@ export function PerformancePage() {
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#292642] pb-5">
-        <p className="text-[11px] font-mono uppercase tracking-wider text-[#A78BFA]">
+      <div className="border-b border-white/12 pb-5">
+        <p className="text-[11px] font-mono uppercase tracking-wider text-[#22D3EE]">
           Insights · Computational Cost
         </p>
-        <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-[#F5F3FF]">
+        <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-[#F8FAFC]">
           Execution Time, Allocation &amp; Convergence
         </h1>
-        <p className="mt-1.5 max-w-2xl text-sm text-[#A5A6BE]">
+        <p className="mt-1.5 max-w-2xl text-sm text-slate-400">
           Runtime, Python-traced memory allocation, and convergence behavior are kept separate—never
           collapsed into one arbitrary performance score.
         </p>
@@ -177,12 +177,12 @@ export function PerformancePage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <h2 className="text-lg font-semibold text-[#F5F3FF]">
+            <h2 className="text-lg font-semibold text-[#F8FAFC]">
               Archived Standardized Implementation Measurements
             </h2>
             <Badge tone="warning">Historical Report Values</Badge>
           </div>
-          <span className="font-mono text-[11px] text-[#A5A6BE]">
+          <span className="font-mono text-[11px] text-slate-400">
             Not predictions of runtime on another computer
           </span>
         </div>
@@ -190,8 +190,8 @@ export function PerformancePage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="lab-panel-accent p-5">
             <div className="flex items-center gap-2 mb-2">
-              <Gauge className="h-4 w-4 text-[#7775FF]" />
-              <h3 className="text-sm font-semibold text-[#F5F3FF]">
+              <Gauge className="h-4 w-4 text-[#22D3EE]" />
+              <h3 className="text-sm font-semibold text-[#F8FAFC]">
                 Median Solver Runtime (Log Scale, ms)
               </h3>
             </div>
@@ -200,7 +200,7 @@ export function PerformancePage() {
               height={300}
               layout={{
                 barmode: "group",
-                yaxis: { title: { text: "Median runtime (ms)", font: { size: 11, color: "#A5A6BE" } }, type: "log" },
+                yaxis: { title: { text: "Median runtime (ms)", font: { size: 11, color: "#94A3B8" } }, type: "log" },
                 margin: { l: 60, r: 16, t: 32, b: 48 },
               }}
             />
@@ -208,8 +208,8 @@ export function PerformancePage() {
 
           <div className="lab-panel-accent p-5">
             <div className="flex items-center gap-2 mb-2">
-              <HardDrive className="h-4 w-4 text-[#B18BFF]" />
-              <h3 className="text-sm font-semibold text-[#F5F3FF]">
+              <HardDrive className="h-4 w-4 text-[#EC4899]" />
+              <h3 className="text-sm font-semibold text-[#F8FAFC]">
                 Additional Traced Peak Allocation (Log Scale, MiB)
               </h3>
             </div>
@@ -218,7 +218,7 @@ export function PerformancePage() {
               height={300}
               layout={{
                 barmode: "group",
-                yaxis: { title: { text: "Extra traced peak (MiB)", font: { size: 11, color: "#A5A6BE" } }, type: "log" },
+                yaxis: { title: { text: "Extra traced peak (MiB)", font: { size: 11, color: "#94A3B8" } }, type: "log" },
                 margin: { l: 60, r: 16, t: 32, b: 48 },
               }}
             />
@@ -227,19 +227,19 @@ export function PerformancePage() {
 
         <div className="lab-panel overflow-x-auto">
           <table className="w-full text-left text-xs tabular-nums">
-            <thead className="bg-[#0B0E20] border-b border-[#292642] text-[#A5A6BE]">
+            <thead className="bg-white/[0.04] border-b border-white/12 text-slate-400">
               <tr>
                 <th className="py-2.5 px-4">Standardized Case (80% train)</th>
-                <th className="py-2.5 px-4 text-right text-[#C6C5FF]">NE Time (ms)</th>
-                <th className="py-2.5 px-4 text-right text-[#E5D6FF]">GD Time (ms)</th>
-                <th className="py-2.5 px-4 text-right text-[#C6C5FF]">NE Extra Traced Peak</th>
-                <th className="py-2.5 px-4 text-right text-[#E5D6FF]">GD Extra Traced Peak</th>
+                <th className="py-2.5 px-4 text-right text-[#A5F3FC]">NE Time (ms)</th>
+                <th className="py-2.5 px-4 text-right text-[#FBCFE8]">GD Time (ms)</th>
+                <th className="py-2.5 px-4 text-right text-[#A5F3FC]">NE Extra Traced Peak</th>
+                <th className="py-2.5 px-4 text-right text-[#FBCFE8]">GD Extra Traced Peak</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#292642]/50 font-mono">
+            <tbody className="divide-y divide-white/10 font-mono">
               {benchmark.performance.rows.map((r) => (
                 <tr key={r.case}>
-                  <td className="py-2.5 px-4 font-sans text-[#F5F3FF]">{r.case}</td>
+                  <td className="py-2.5 px-4 font-sans text-[#F8FAFC]">{r.case}</td>
                   <td className="py-2.5 px-4 text-right">{r.ne_ms}</td>
                   <td className="py-2.5 px-4 text-right">{r.gd_ms}</td>
                   <td className="py-2.5 px-4 text-right">{fmtMib(r.ne_mib)}</td>
@@ -248,7 +248,7 @@ export function PerformancePage() {
               ))}
             </tbody>
           </table>
-          <div className="px-4 py-2.5 border-t border-[#292642]/60 text-[11px] font-mono text-[#A5A6BE]">
+          <div className="px-4 py-2.5 border-t border-white/10 text-[11px] font-mono text-slate-400">
             Recorded environment: {benchmark.performance.environment}
           </div>
         </div>
@@ -258,32 +258,32 @@ export function PerformancePage() {
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-6 lab-panel p-5 space-y-3">
           <div className="flex items-center gap-2">
-            <TrendingDown className="h-4 w-4 text-[#B18BFF]" />
-            <h2 className="text-base font-semibold text-[#F5F3FF]">
+            <TrendingDown className="h-4 w-4 text-[#EC4899]" />
+            <h2 className="text-base font-semibold text-[#F8FAFC]">
               Gradient Descent Convergence Diagnostic (5,000 vs. 50,000 Updates)
             </h2>
           </div>
-          <p className="text-xs text-[#A5A6BE]">
+          <p className="text-xs text-slate-400">
             Untimed supplementary diagnostic from Section 7.2 of the report. Extending the budget
             rescued Wine and Large Offset, while extreme near-dependence remained near 100%.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs tabular-nums">
-              <thead className="border-b border-[#292642] text-[#A5A6BE]">
+              <thead className="border-b border-white/12 text-slate-400">
                 <tr>
                   <th className="py-2 pr-3">Standardized Case</th>
                   <th className="py-2 px-3 text-right">5,000 updates</th>
                   <th className="py-2 pl-3 text-right">50,000 updates</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#292642]/50 font-mono">
+              <tbody className="divide-y divide-white/10 font-mono">
                 {benchmark.convergence_50000.map((c) => (
                   <tr key={c.case}>
-                    <td className="py-2 pr-3 font-sans text-[#F5F3FF]">{c.case}</td>
+                    <td className="py-2 pr-3 font-sans text-[#F8FAFC]">{c.case}</td>
                     <td className="py-2 px-3 text-right">
                       {fmtPercentValue(c.gd_error_pct_5000)}
                     </td>
-                    <td className="py-2 pl-3 text-right text-[#D6C7FF]">
+                    <td className="py-2 pl-3 text-right text-cyan-200">
                       {c.gd_error_pct_50000 !== null
                         ? fmtPercentValue(c.gd_error_pct_50000)
                         : c.note ?? "—"}
@@ -298,7 +298,7 @@ export function PerformancePage() {
         {/* Live Accuracy vs Cost */}
         <div className="lg:col-span-6 lab-panel p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-base font-semibold text-[#F5F3FF]">
+            <h2 className="text-base font-semibold text-[#F8FAFC]">
               Accuracy vs. Cost (Your Live Runs)
             </h2>
             <Badge tone="purple">{runs.length} live run(s)</Badge>
@@ -308,27 +308,27 @@ export function PerformancePage() {
               data={accuracyVsCostTraces}
               height={250}
               layout={{
-                xaxis: { title: { text: "Median solver runtime (ms, log)", font: { size: 11, color: "#A5A6BE" } }, type: "log" },
-                yaxis: { title: { text: "Coefficient Error (%, log)", font: { size: 11, color: "#A5A6BE" } }, type: "log" },
+                xaxis: { title: { text: "Median solver runtime (ms, log)", font: { size: 11, color: "#94A3B8" } }, type: "log" },
+                yaxis: { title: { text: "Coefficient Error (%, log)", font: { size: 11, color: "#94A3B8" } }, type: "log" },
                 margin: { l: 60, r: 16, t: 24, b: 46 },
               }}
             />
           ) : (
-            <div className="rounded-lg border border-[#292642] bg-[#0B0E20] p-6 text-center text-xs text-[#A5A6BE] space-y-3">
+            <div className="rounded-lg border border-white/12 bg-white/[0.04] p-6 text-center text-xs text-slate-400 space-y-3">
               <p>
                 Run completed unique experiments in the Experiment Lab to plot real accuracy-vs-cost
                 measurements from your own machine.
               </p>
               <Link
                 to="/experiment"
-                className="inline-block rounded-md border border-[#8055F6]/50 bg-[#8055F6]/15 px-3 py-1.5 text-[#F5F3FF]"
+                className="inline-block rounded-md border border-cyan-400/40 bg-cyan-400/12 px-3 py-1.5 text-[#F8FAFC]"
               >
                 Open Experiment Lab
               </Link>
             </div>
           )}
           {runs.length > 0 && (
-            <p className="text-[11px] font-mono text-[#A5A6BE]">
+            <p className="text-[11px] font-mono text-slate-400">
               Latest live run median times: NE {fmtMs(runs[0].normal_equations?.median_ms)} · GD{" "}
               {fmtMs(runs[0].gradient_descent?.median_ms)}.
             </p>
@@ -339,14 +339,14 @@ export function PerformancePage() {
       {/* Measurement Protocol */}
       <section className="lab-panel p-5 sm:p-6 space-y-3">
         <div className="flex items-center gap-2">
-          <Cpu className="h-4 w-4 text-[#A78BFA]" />
-          <h2 className="text-base font-semibold text-[#F5F3FF]">
+          <Cpu className="h-4 w-4 text-[#22D3EE]" />
+          <h2 className="text-base font-semibold text-[#F8FAFC]">
             Measurement Protocol Implemented in This Backend
           </h2>
         </div>
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs text-[#A5A6BE]">
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs text-slate-400">
           {PROTOCOL_RULES.map((rule) => (
-            <li key={rule} className="rounded-lg border border-[#292642] bg-[#0B0E20] p-3">
+            <li key={rule} className="rounded-lg border border-white/12 bg-white/[0.04] p-3">
               {rule}
             </li>
           ))}
@@ -354,7 +354,7 @@ export function PerformancePage() {
         <InfoNote>
           Storing 5,000 scalar loss values increases Gradient Descent&apos;s Python-traced allocation,
           especially for small feature counts; native C/BLAS workspaces may not appear in{" "}
-          <code className="text-[#D6C7FF]">tracemalloc</code>.
+          <code className="text-cyan-200">tracemalloc</code>.
         </InfoNote>
       </section>
     </div>

@@ -185,15 +185,15 @@ export function ResultsExplorerPage() {
 
   return (
     <div className="space-y-10">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#292642] pb-5">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/12 pb-5">
         <div>
-          <p className="text-[11px] font-mono uppercase tracking-wider text-[#A78BFA]">
+          <p className="text-[11px] font-mono uppercase tracking-wider text-[#22D3EE]">
             Cross-Run Comparison
           </p>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-[#F5F3FF]">
+          <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-[#F8FAFC]">
             Results Explorer
           </h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-[#A5A6BE]">
+          <p className="mt-1.5 max-w-2xl text-sm text-slate-400">
             Compare newly executed experiments across datasets and preprocessing choices, kept
             strictly separate from the static 68-run historical benchmark archive.
           </p>
@@ -201,7 +201,7 @@ export function ResultsExplorerPage() {
 
         <Link
           to="/experiment"
-          className="neon-btn inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold text-white self-start"
+          className="neon-btn inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold self-start"
         >
           <FlaskConical className="h-3.5 w-3.5" /> New Experiment
         </Link>
@@ -213,7 +213,7 @@ export function ResultsExplorerPage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <h2 className="text-lg font-semibold text-[#F5F3FF]">New Experiments (Live Runs)</h2>
+            <h2 className="text-lg font-semibold text-[#F8FAFC]">New Experiments (Live Runs)</h2>
             <Badge tone="purple">{runs.length} saved</Badge>
           </div>
 
@@ -223,7 +223,7 @@ export function ResultsExplorerPage() {
                 aria-label="Filter by dataset"
                 value={datasetFilter}
                 onChange={(e) => setDatasetFilter(e.target.value)}
-                className="rounded-lg border border-[#292642] bg-[#101329] px-2.5 py-1.5 text-[#F5F3FF]"
+                className="rounded-lg border border-white/12 bg-white/[0.05] px-2.5 py-1.5 text-[#F8FAFC]"
               >
                 <option value="all">All datasets</option>
                 {uniqueDatasets.map(([id, name]) => (
@@ -237,7 +237,7 @@ export function ResultsExplorerPage() {
                 aria-label="Filter by scaling"
                 value={scalingFilter}
                 onChange={(e) => setScalingFilter(e.target.value as "all" | ScalingMode)}
-                className="rounded-lg border border-[#292642] bg-[#101329] px-2.5 py-1.5 text-[#F5F3FF]"
+                className="rounded-lg border border-white/12 bg-white/[0.05] px-2.5 py-1.5 text-[#F8FAFC]"
               >
                 <option value="all">Raw &amp; Standardized</option>
                 <option value="raw">Raw only</option>
@@ -248,7 +248,7 @@ export function ResultsExplorerPage() {
                 aria-label="Filter by algorithm"
                 value={algoFilter}
                 onChange={(e) => setAlgoFilter(e.target.value as "both" | "ne" | "gd")}
-                className="rounded-lg border border-[#292642] bg-[#101329] px-2.5 py-1.5 text-[#F5F3FF]"
+                className="rounded-lg border border-white/12 bg-white/[0.05] px-2.5 py-1.5 text-[#F8FAFC]"
               >
                 <option value="both">Both algorithms</option>
                 <option value="ne">Normal Equations</option>
@@ -263,7 +263,7 @@ export function ResultsExplorerPage() {
                   setMetric(next);
                   setLogScale(next === "coef_error" || next === "runtime");
                 }}
-                className="rounded-lg border border-[#8055F6]/50 bg-[#101329] px-2.5 py-1.5 text-[#F5F3FF]"
+                className="rounded-lg border border-cyan-400/40 bg-white/[0.05] px-2.5 py-1.5 text-[#F8FAFC]"
               >
                 {Object.entries(METRIC_LABELS).map(([k, label]) => (
                   <option key={k} value={k}>
@@ -272,12 +272,12 @@ export function ResultsExplorerPage() {
                 ))}
               </select>
 
-              <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#292642] bg-[#101329] px-2.5 py-1.5 cursor-pointer text-[#A5A6BE]">
+              <label className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.05] px-2.5 py-1.5 cursor-pointer text-slate-400">
                 <input
                   type="checkbox"
                   checked={logScale}
                   onChange={(e) => setLogScale(e.target.checked)}
-                  className="accent-[#8055F6]"
+                  className="accent-[#22D3EE]"
                 />
                 Log Y
               </label>
@@ -294,7 +294,7 @@ export function ResultsExplorerPage() {
             action={
               <Link
                 to="/experiment"
-                className="neon-btn inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold text-white"
+                className="pearl-btn inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
               >
                 <FlaskConical className="h-3.5 w-3.5" /> Open Experiment Lab
               </Link>
@@ -308,9 +308,9 @@ export function ResultsExplorerPage() {
                 height={330}
                 layout={{
                   barmode: "group",
-                  title: { text: METRIC_LABELS[metric], font: { size: 12, color: "#F5F3FF" } },
+                  title: { text: METRIC_LABELS[metric], font: { size: 12, color: "#F8FAFC" } },
                   yaxis: {
-                    title: { text: METRIC_LABELS[metric], font: { size: 11, color: "#A5A6BE" } },
+                    title: { text: METRIC_LABELS[metric], font: { size: 11, color: "#94A3B8" } },
                     type: logScale ? "log" : "linear",
                   },
                   xaxis: { tickangle: -20 },
@@ -321,13 +321,13 @@ export function ResultsExplorerPage() {
 
             <div className="lab-panel overflow-x-auto">
               <table className="w-full text-left text-xs tabular-nums">
-                <thead className="bg-[#0B0E20] border-b border-[#292642] text-[#A5A6BE]">
+                <thead className="bg-white/[0.04] border-b border-white/12 text-slate-400">
                   <tr>
                     <th className="py-2.5 px-4">
                       <button
                         type="button"
                         onClick={() => toggleSort("dataset_name")}
-                        className="inline-flex items-center gap-1 hover:text-[#F5F3FF]"
+                        className="inline-flex items-center gap-1 hover:text-[#F8FAFC]"
                       >
                         Dataset <ArrowUpDown className="h-3 w-3" />
                       </button>
@@ -339,7 +339,7 @@ export function ResultsExplorerPage() {
                       <button
                         type="button"
                         onClick={() => toggleSort("ne_err")}
-                        className="inline-flex items-center gap-1 hover:text-[#F5F3FF]"
+                        className="inline-flex items-center gap-1 hover:text-[#F8FAFC]"
                       >
                         NE Error <ArrowUpDown className="h-3 w-3" />
                       </button>
@@ -348,7 +348,7 @@ export function ResultsExplorerPage() {
                       <button
                         type="button"
                         onClick={() => toggleSort("gd_err")}
-                        className="inline-flex items-center gap-1 hover:text-[#F5F3FF]"
+                        className="inline-flex items-center gap-1 hover:text-[#F8FAFC]"
                       >
                         GD Error <ArrowUpDown className="h-3 w-3" />
                       </button>
@@ -357,7 +357,7 @@ export function ResultsExplorerPage() {
                       <button
                         type="button"
                         onClick={() => toggleSort("ne_rmse")}
-                        className="inline-flex items-center gap-1 hover:text-[#F5F3FF]"
+                        className="inline-flex items-center gap-1 hover:text-[#F8FAFC]"
                       >
                         NE RMSE <ArrowUpDown className="h-3 w-3" />
                       </button>
@@ -366,7 +366,7 @@ export function ResultsExplorerPage() {
                       <button
                         type="button"
                         onClick={() => toggleSort("gd_rmse")}
-                        className="inline-flex items-center gap-1 hover:text-[#F5F3FF]"
+                        className="inline-flex items-center gap-1 hover:text-[#F8FAFC]"
                       >
                         GD RMSE <ArrowUpDown className="h-3 w-3" />
                       </button>
@@ -375,17 +375,17 @@ export function ResultsExplorerPage() {
                     <th className="py-2.5 px-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#292642]/60">
+                <tbody className="divide-y divide-white/10">
                   {filteredRuns.map((r) => (
-                    <tr key={r.run_id} className="hover:bg-[#141833]/60">
+                    <tr key={r.run_id} className="hover:bg-white/[0.05]">
                       <td className="py-2.5 px-4">
                         <Link
                           to={`/results/${r.run_id}`}
-                          className="font-medium text-[#F5F3FF] hover:text-[#A78BFA]"
+                          className="font-medium text-[#F8FAFC] hover:text-[#22D3EE]"
                         >
                           {r.dataset_name}
                         </Link>
-                        <div className="font-mono text-[10px] text-[#A5A6BE]">
+                        <div className="font-mono text-[10px] text-slate-400">
                           {r.rows} rows · {r.features}f · {r.updates.toLocaleString()} upd
                         </div>
                       </td>
@@ -414,14 +414,14 @@ export function ResultsExplorerPage() {
                       <td className="py-2.5 px-3 text-right font-mono">
                         {fmtNum(r.gradient_descent?.test_rmse, 4)}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono text-[11px] text-[#A5A6BE]">
+                      <td className="py-2.5 px-3 text-right font-mono text-[11px] text-slate-400">
                         {fmtMs(r.normal_equations?.median_ms)} / {fmtMs(r.gradient_descent?.median_ms)}
                       </td>
                       <td className="py-2.5 px-3 text-right">
                         <div className="inline-flex items-center gap-1.5">
                           <Link
                             to={`/results/${r.run_id}`}
-                            className="rounded border border-[#292642] px-2 py-1 text-[11px] text-[#D6C7FF] hover:border-[#8055F6]"
+                            className="rounded border border-white/12 px-2 py-1 text-[11px] text-cyan-200 hover:border-cyan-400/50"
                           >
                             <ExternalLink className="h-3 w-3" />
                           </Link>
@@ -429,7 +429,7 @@ export function ResultsExplorerPage() {
                             type="button"
                             aria-label={`Delete run ${r.run_id}`}
                             onClick={() => handleDeleteRun(r.run_id)}
-                            className="rounded border border-[#292642] px-2 py-1 text-[11px] text-[#A5A6BE] hover:text-rose-300"
+                            className="rounded border border-white/12 px-2 py-1 text-[11px] text-slate-400 hover:text-rose-300"
                           >
                             <Trash2 className="h-3 w-3" />
                           </button>
@@ -446,22 +446,22 @@ export function ResultsExplorerPage() {
 
       {/* SECTION 2: HISTORICAL BENCHMARK ARCHIVE (STATIC) */}
       {benchmark && (
-        <section className="space-y-4 pt-6 border-t border-[#292642]">
+        <section className="space-y-4 pt-6 border-t border-white/12">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-semibold text-[#F5F3FF]">
+                <h2 className="text-lg font-semibold text-[#F8FAFC]">
                   Historical Benchmark Archive (Appendix A — 68 Runs)
                 </h2>
                 <Badge tone="warning">Static Report Values — Not Recomputed</Badge>
               </div>
-              <p className="mt-1 text-xs text-[#A5A6BE]">
+              <p className="mt-1 text-xs text-slate-400">
                 Source: {benchmark.source.title} ({benchmark.source.date}). A dash (—) indicates a
                 stopped solver or nonunique coefficient system, never zero error.
               </p>
             </div>
 
-            <div className="inline-flex rounded-lg border border-[#292642] bg-[#101329] p-0.5 text-xs">
+            <div className="inline-flex rounded-lg border border-white/12 bg-white/[0.05] p-0.5 text-xs">
               {(["standardized", "raw", "all"] as const).map((m) => (
                 <button
                   key={m}
@@ -469,8 +469,8 @@ export function ResultsExplorerPage() {
                   onClick={() => setHistModeFilter(m)}
                   className={`rounded-md px-3 py-1 capitalize ${
                     histModeFilter === m
-                      ? "bg-[#8055F6] text-white"
-                      : "text-[#A5A6BE] hover:text-[#F5F3FF]"
+                      ? "bg-white text-[#05060B] font-semibold"
+                      : "text-slate-400 hover:text-[#F8FAFC]"
                   }`}
                 >
                   {m}
@@ -487,10 +487,10 @@ export function ResultsExplorerPage() {
                 barmode: "group",
                 title: {
                   text: "Archived Standardized Coefficient Error (%) — Key Report Cases (Log Scale)",
-                  font: { size: 12, color: "#F5F3FF" },
+                  font: { size: 12, color: "#F8FAFC" },
                 },
                 yaxis: {
-                  title: { text: "Relative Coefficient Error (%)", font: { size: 11, color: "#A5A6BE" } },
+                  title: { text: "Relative Coefficient Error (%)", font: { size: 11, color: "#94A3B8" } },
                   type: "log",
                 },
                 margin: { l: 64, r: 16, t: 40, b: 64 },
@@ -500,20 +500,20 @@ export function ResultsExplorerPage() {
 
           <div className="lab-panel overflow-x-auto">
             <table className="w-full text-left text-xs tabular-nums">
-              <thead className="bg-[#0B0E20] border-b border-[#292642] text-[#A5A6BE]">
+              <thead className="bg-white/[0.04] border-b border-white/12 text-slate-400">
                 <tr>
                   <th className="py-2.5 px-4">Archived File</th>
                   <th className="py-2.5 px-3">Transformation</th>
-                  <th className="py-2.5 px-3 text-right text-[#C6C5FF]">NE Error %</th>
-                  <th className="py-2.5 px-3 text-right text-[#E5D6FF]">GD Error %</th>
+                  <th className="py-2.5 px-3 text-right text-[#A5F3FC]">NE Error %</th>
+                  <th className="py-2.5 px-3 text-right text-[#FBCFE8]">GD Error %</th>
                   <th className="py-2.5 px-3 text-right">NE RMSE</th>
                   <th className="py-2.5 px-3 text-right">GD RMSE</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#292642]/50 font-mono">
+              <tbody className="divide-y divide-white/10 font-mono">
                 {histRows.map((row) => (
-                  <tr key={`${row.file}-${row.mode}`} className="hover:bg-[#141833]/40">
-                    <td className="py-2 px-4 text-[#F5F3FF]">{row.file}</td>
+                  <tr key={`${row.file}-${row.mode}`} className="hover:bg-white/[0.04]">
+                    <td className="py-2 px-4 text-[#F8FAFC]">{row.file}</td>
                     <td className="py-2 px-3 font-sans">
                       <Badge tone="neutral">{row.mode}</Badge>
                     </td>
@@ -533,8 +533,8 @@ export function ResultsExplorerPage() {
 
           <InfoNote>
             Memory and timing values from the live table above use{" "}
-            <code className="text-[#D6C7FF]">{fmtMib(0.001305)}</code>-scale Python{" "}
-            <code className="text-[#D6C7FF]">tracemalloc</code> tracing on your machine and are
+            <code className="text-cyan-200">{fmtMib(0.001305)}</code>-scale Python{" "}
+            <code className="text-cyan-200">tracemalloc</code> tracing on your machine and are
             never directly mixed with the report&apos;s Windows 11 / Python 3.13.5 benchmark
             measurements.
           </InfoNote>

@@ -44,7 +44,7 @@ const LR_STOPS = [0.0001, 0.0005, 0.001, 0.005, 0.01, 0.05, 0.1];
 
 function sliderBackground(value: number, min: number, max: number): string {
   const pct = Math.max(0, Math.min(100, ((value - min) / Math.max(max - min, 1e-9)) * 100));
-  return `linear-gradient(90deg, #8055F6 0%, #A78BFA ${pct}%, #1B1E3B ${pct}%, #1B1E3B 100%)`;
+  return `linear-gradient(90deg, #22D3EE 0%, #EC4899 ${pct}%, rgba(255,255,255,0.12) ${pct}%, rgba(255,255,255,0.12) 100%)`;
 }
 
 export function ExperimentLabPage() {
@@ -252,7 +252,7 @@ export function ExperimentLabPage() {
           name: "Test",
           x: tex,
           y: tey,
-          marker: { color: DATA_TEST_COLOR, size: 7.5, line: { color: "#8055F6", width: 1.4 } },
+          marker: { color: DATA_TEST_COLOR, size: 7.5, line: { color: "#22D3EE", width: 1.4 } },
         },
       ];
       if (ne?.status === "completed" && ne.coefficients_raw_units) {
@@ -318,7 +318,7 @@ export function ExperimentLabPage() {
         name: "NE (test)",
         x: actualTest,
         y: nePreds.test,
-        marker: { color: NE_COLOR, size: 7.5, line: { color: "#F5F3FF", width: 1 } },
+        marker: { color: NE_COLOR, size: 7.5, line: { color: "#F8FAFC", width: 1 } },
       });
     }
 
@@ -429,28 +429,28 @@ export function ExperimentLabPage() {
   return (
     <div className="space-y-6">
       {/* Header + Mode Switcher */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#292642] pb-5">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/12 pb-5">
         <div>
-          <p className="text-[11px] font-mono uppercase tracking-widest text-[#A78BFA]">
+          <p className="text-[11px] font-mono uppercase tracking-widest text-[#22D3EE]">
             Experiment Laboratory
           </p>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-[#F5F3FF]">
+          <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-[#F8FAFC]">
             Configure &amp; Run Shared Experiments
           </h1>
-          <p className="mt-1.5 text-sm text-[#A5A6BE]">
+          <p className="mt-1.5 text-sm text-slate-400">
             Both solvers receive identical train/test indices, training-only scaling, and float64
             arrays on the Python backend.
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl border border-[#292642] bg-[#0D1025] p-1 self-start">
+        <div className="inline-flex rounded-xl border border-white/12 bg-white/[0.04] p-1 self-start">
           <button
             type="button"
             onClick={() => setLabMode("new")}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors ${
               labMode === "new"
-                ? "bg-[#8055F6] text-white shadow-[0_0_14px_-2px_rgba(128,85,246,0.8)]"
-                : "text-[#A5A6BE] hover:text-[#F5F3FF]"
+                ? "bg-white text-[#05060B] font-semibold shadow-[0_0_20px_-4px_rgba(255,255,255,0.65)]"
+                : "text-slate-400 hover:text-[#F8FAFC]"
             }`}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-current" />
@@ -461,8 +461,8 @@ export function ExperimentLabPage() {
             onClick={() => setLabMode("reproduce")}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors ${
               labMode === "reproduce"
-                ? "bg-[#8055F6] text-white"
-                : "text-[#A5A6BE] hover:text-[#F5F3FF]"
+                ? "bg-white text-[#05060B] font-semibold"
+                : "text-slate-400 hover:text-[#F8FAFC]"
             }`}
           >
             {!historical?.available && <Lock className="h-3 w-3 text-amber-300" />}
@@ -475,14 +475,14 @@ export function ExperimentLabPage() {
       {labMode === "reproduce" && (
         <div className="lab-panel p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-semibold text-[#F5F3FF]">
+            <h2 className="text-base font-semibold text-[#F8FAFC]">
               Reproduce Original Study (68 Historical Runs)
             </h2>
             <Badge tone={historical?.available ? "success" : "warning"}>
               {historical?.available ? "Archive Verified" : "Unavailable — Archive Not Installed"}
             </Badge>
           </div>
-          <p className="text-sm text-[#A5A6BE] leading-relaxed">
+          <p className="text-sm text-slate-400 leading-relaxed">
             {historical?.message ?? "Checking original archive status..."}
           </p>
           {historical && !historical.available && (
@@ -498,13 +498,13 @@ export function ExperimentLabPage() {
                 <button
                   type="button"
                   onClick={() => setLabMode("new")}
-                  className="neon-btn inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold text-white"
+                  className="pearl-btn inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
                 >
                   Switch to New Experiment Mode <ArrowRight className="h-3.5 w-3.5" />
                 </button>
                 <Link
                   to="/results"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#292642] bg-[#141833] px-4 py-2 text-xs font-medium text-[#F5F3FF]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.06] px-4 py-2 text-xs font-medium text-[#F8FAFC]"
                 >
                   Inspect Static Historical Report Tables
                 </Link>
@@ -534,7 +534,7 @@ export function ExperimentLabPage() {
                     type="button"
                     disabled={quickGenBusy}
                     onClick={() => handleQuickSynthetic("near_dependent")}
-                    className="neon-btn inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold text-white"
+                    className="pearl-btn inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
                   >
                     <Sparkles className="h-3.5 w-3.5" />
                     {quickGenBusy ? "Creating..." : "Create Near-Dependent (ρ=0.999999)"}
@@ -543,13 +543,13 @@ export function ExperimentLabPage() {
                     type="button"
                     disabled={quickGenBusy}
                     onClick={() => handleQuickSynthetic("ordinary")}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#8055F6]/50 bg-[#8055F6]/15 px-4 py-2 text-xs font-medium text-[#F5F3FF]"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/40 bg-cyan-400/12 px-4 py-2 text-xs font-medium text-[#F8FAFC]"
                   >
                     Create Ordinary (N=1,000)
                   </button>
                   <Link
                     to="/datasets"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#292642] bg-[#141833] px-4 py-2 text-xs font-medium text-[#F5F3FF]"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.06] px-4 py-2 text-xs font-medium text-[#F8FAFC]"
                   >
                     Upload CSV / Datasets Manager
                   </Link>
@@ -560,20 +560,20 @@ export function ExperimentLabPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* LEFT FROSTED GLASS CONTROL DOCK (Concept 02) */}
               <form onSubmit={handleRun} className="lg:col-span-4 lab-panel p-5 space-y-5">
-                <div className="flex items-center justify-between border-b border-[#292642]/70 pb-3">
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#C6C5FF]">
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#A5F3FC]">
                     Experiment Configuration
                   </span>
-                  <span className="text-[10px] font-mono text-[#A5A6BE]">float64</span>
+                  <span className="text-[10px] font-mono text-slate-400">float64</span>
                 </div>
 
                 {/* Dataset dropdown */}
                 <div className="space-y-1.5 text-xs">
                   <div className="flex items-center justify-between">
-                    <label htmlFor="lab-dataset" className="text-[#A5A6BE]">
+                    <label htmlFor="lab-dataset" className="text-slate-400">
                       Dataset
                     </label>
-                    <Link to="/datasets" className="text-[#A78BFA] hover:underline">
+                    <Link to="/datasets" className="text-[#22D3EE] hover:underline">
                       + Add / Upload
                     </Link>
                   </div>
@@ -581,7 +581,7 @@ export function ExperimentLabPage() {
                     id="lab-dataset"
                     value={datasetId}
                     onChange={(e) => handleDatasetChange(e.target.value)}
-                    className="w-full rounded-xl border border-[#292642] bg-[#070918] px-3 py-2.5 text-[#F5F3FF] focus:border-[#8055F6]"
+                    className="w-full rounded-xl border border-white/12 bg-black/60 px-3 py-2.5 text-[#F8FAFC] focus:border-cyan-400/60"
                   >
                     {datasets.map((ds) => (
                       <option key={ds.id} value={ds.id}>
@@ -593,8 +593,8 @@ export function ExperimentLabPage() {
 
                 {/* Glowing Segmented Scaling Toggle (Concept 02) */}
                 <div className="space-y-1.5 text-xs">
-                  <span className="text-[#A5A6BE]">Feature Scaling (train-only stats)</span>
-                  <div className="grid grid-cols-2 rounded-xl border border-[#292642] bg-[#070918] p-1">
+                  <span className="text-slate-400">Feature Scaling (train-only stats)</span>
+                  <div className="grid grid-cols-2 rounded-xl border border-white/12 bg-black/60 p-1">
                     {(["raw", "standardized"] as ScalingMode[]).map((m) => (
                       <button
                         key={m}
@@ -602,8 +602,8 @@ export function ExperimentLabPage() {
                         onClick={() => setScaling(m)}
                         className={`rounded-lg py-2 text-xs font-semibold capitalize transition-all ${
                           scaling === m
-                            ? "bg-gradient-to-r from-[#7775FF] to-[#8B5CF6] text-white shadow-[0_0_18px_-4px_rgba(128,85,246,0.85)]"
-                            : "text-[#A5A6BE] hover:text-[#F5F3FF]"
+                            ? "bg-white text-[#05060B] shadow-[0_0_18px_-4px_rgba(255,255,255,0.75)]"
+                            : "text-slate-400 hover:text-[#F8FAFC]"
                         }`}
                       >
                         {m}
@@ -616,7 +616,7 @@ export function ExperimentLabPage() {
                 <div className="space-y-4 text-xs">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[#A5A6BE]">GD Updates</span>
+                      <span className="text-slate-400">GD Updates</span>
                       <input
                         type="number"
                         aria-label="GD Updates"
@@ -624,7 +624,7 @@ export function ExperimentLabPage() {
                         max={100000}
                         value={updates}
                         onChange={(e) => setUpdates(Math.max(1, Number(e.target.value)))}
-                        className="w-24 rounded-md border border-[#292642] bg-[#070918] px-2 py-0.5 text-right font-mono font-semibold text-[#F5F3FF] tabular-nums"
+                        className="w-24 rounded-md border border-white/12 bg-black/60 px-2 py-0.5 text-right font-mono font-semibold text-[#F8FAFC] tabular-nums"
                       />
                     </div>
                     <input
@@ -642,7 +642,7 @@ export function ExperimentLabPage() {
 
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[#A5A6BE]">Learning Rate α</span>
+                      <span className="text-slate-400">Learning Rate α</span>
                       <input
                         type="number"
                         aria-label="Learning Rate"
@@ -651,7 +651,7 @@ export function ExperimentLabPage() {
                         max={10}
                         value={learningRate}
                         onChange={(e) => setLearningRate(Number(e.target.value))}
-                        className="w-24 rounded-md border border-[#292642] bg-[#070918] px-2 py-0.5 text-right font-mono font-semibold text-[#F5F3FF] tabular-nums"
+                        className="w-24 rounded-md border border-white/12 bg-black/60 px-2 py-0.5 text-right font-mono font-semibold text-[#F8FAFC] tabular-nums"
                       />
                     </div>
                     <input
@@ -669,20 +669,20 @@ export function ExperimentLabPage() {
 
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[#A5A6BE]">
+                      <span className="text-slate-400">
                         Split ·{" "}
-                        <span className="font-mono text-[#F5F3FF]">
+                        <span className="font-mono text-[#F8FAFC]">
                           {Math.round(trainRatio * 100)} / {Math.round((1 - trainRatio) * 100)}
                         </span>
                       </span>
-                      <label className="inline-flex items-center gap-1.5 text-[#A5A6BE]">
+                      <label className="inline-flex items-center gap-1.5 text-slate-400">
                         Seed
                         <input
                           type="number"
                           min={0}
                           value={seed}
                           onChange={(e) => setSeed(Number(e.target.value))}
-                          className="w-16 rounded-md border border-[#292642] bg-[#070918] px-2 py-0.5 text-right font-mono font-semibold text-[#F5F3FF]"
+                          className="w-16 rounded-md border border-white/12 bg-black/60 px-2 py-0.5 text-right font-mono font-semibold text-[#F8FAFC]"
                         />
                       </label>
                     </div>
@@ -701,43 +701,43 @@ export function ExperimentLabPage() {
                 </div>
 
                 {/* Algorithms with Line-Style Legend (Concept 02) */}
-                <div className="space-y-2 text-xs pt-1 border-t border-[#292642]/70">
-                  <label className="flex items-center justify-between rounded-xl border border-[#292642] bg-[#070918]/80 px-3.5 py-2.5 cursor-pointer hover:border-[#7775FF]/50">
+                <div className="space-y-2 text-xs pt-1 border-t border-white/10">
+                  <label className="flex items-center justify-between rounded-xl border border-white/12 bg-black/50 px-3.5 py-2.5 cursor-pointer hover:border-cyan-400/50">
                     <span className="inline-flex items-center gap-2.5">
                       <input
                         type="checkbox"
                         checked={useNe}
                         onChange={(e) => setUseNe(e.target.checked)}
-                        className="accent-[#7775FF] h-4 w-4"
+                        className="accent-[#22D3EE] h-4 w-4"
                       />
-                      <span className="font-medium text-[#F5F3FF]">Normal Equations</span>
+                      <span className="font-medium text-[#F8FAFC]">Normal Equations</span>
                     </span>
-                    <span className="h-0.5 w-6 rounded-full bg-[#7775FF]" aria-hidden="true" />
+                    <span className="h-0.5 w-6 rounded-full bg-[#22D3EE]" aria-hidden="true" />
                   </label>
 
-                  <label className="flex items-center justify-between rounded-xl border border-[#292642] bg-[#070918]/80 px-3.5 py-2.5 cursor-pointer hover:border-[#B18BFF]/50">
+                  <label className="flex items-center justify-between rounded-xl border border-white/12 bg-black/50 px-3.5 py-2.5 cursor-pointer hover:border-[#EC4899]/50">
                     <span className="inline-flex items-center gap-2.5">
                       <input
                         type="checkbox"
                         checked={useGd}
                         onChange={(e) => setUseGd(e.target.checked)}
-                        className="accent-[#B18BFF] h-4 w-4"
+                        className="accent-[#EC4899] h-4 w-4"
                       />
-                      <span className="font-medium text-[#F5F3FF]">Batch Gradient Descent</span>
+                      <span className="font-medium text-[#F8FAFC]">Batch Gradient Descent</span>
                     </span>
                     <span
-                      className="h-0.5 w-6 border-t-2 border-dashed border-[#B18BFF]"
+                      className="h-0.5 w-6 border-t-2 border-dashed border-[#EC4899]"
                       aria-hidden="true"
                     />
                   </label>
                 </div>
 
                 {/* Target + Feature Selector + Extended Diagnostic */}
-                <div className="pt-1 border-t border-[#292642]/70 space-y-2">
+                <div className="pt-1 border-t border-white/10 space-y-2">
                   <button
                     type="button"
                     onClick={() => setShowAdvanced((v) => !v)}
-                    className="w-full flex items-center justify-between text-xs text-[#A78BFA] hover:text-[#D6C7FF]"
+                    className="w-full flex items-center justify-between text-xs text-[#22D3EE] hover:text-cyan-200"
                   >
                     <span className="inline-flex items-center gap-1.5">
                       <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -747,13 +747,13 @@ export function ExperimentLabPage() {
                   </button>
 
                   {showAdvanced && selectedDataset && (
-                    <div className="space-y-3 rounded-xl border border-[#292642] bg-[#070918] p-3 text-xs">
+                    <div className="space-y-3 rounded-xl border border-white/12 bg-black/60 p-3 text-xs">
                       <label className="block space-y-1">
-                        <span className="text-[#A5A6BE]">Target column (y, never scaled)</span>
+                        <span className="text-slate-400">Target column (y, never scaled)</span>
                         <select
                           value={target}
                           onChange={(e) => handleTargetChange(e.target.value)}
-                          className="w-full rounded-lg border border-[#292642] bg-[#0E1126] px-2.5 py-1.5 font-mono text-[#F5F3FF]"
+                          className="w-full rounded-lg border border-white/12 bg-[#080B14] px-2.5 py-1.5 font-mono text-[#F8FAFC]"
                         >
                           {usableColumns.map((c) => (
                             <option key={c.name} value={c.name}>
@@ -765,7 +765,7 @@ export function ExperimentLabPage() {
 
                       <div className="space-y-1">
                         <div className="flex items-center justify-between">
-                          <span className="text-[#A5A6BE]">Features ({features.length})</span>
+                          <span className="text-slate-400">Features ({features.length})</span>
                           <button
                             type="button"
                             onClick={() =>
@@ -773,7 +773,7 @@ export function ExperimentLabPage() {
                                 usableColumns.map((c) => c.name).filter((n) => n !== target)
                               )
                             }
-                            className="text-[11px] text-[#A78BFA] hover:underline"
+                            className="text-[11px] text-[#22D3EE] hover:underline"
                           >
                             Select all
                           </button>
@@ -784,15 +784,15 @@ export function ExperimentLabPage() {
                             .map((col) => (
                               <label
                                 key={col.name}
-                                className="flex items-center gap-2 rounded px-1.5 py-1 hover:bg-[#141833] cursor-pointer"
+                                className="flex items-center gap-2 rounded px-1.5 py-1 hover:bg-white/[0.06] cursor-pointer"
                               >
                                 <input
                                   type="checkbox"
                                   checked={features.includes(col.name)}
                                   onChange={() => toggleFeature(col.name)}
-                                  className="accent-[#8055F6]"
+                                  className="accent-[#22D3EE]"
                                 />
-                                <span className="font-mono text-[#F5F3FF] truncate">{col.name}</span>
+                                <span className="font-mono text-[#F8FAFC] truncate">{col.name}</span>
                                 {col.constant && (
                                   <span className="ml-auto text-[10px] text-amber-300">const</span>
                                 )}
@@ -801,15 +801,15 @@ export function ExperimentLabPage() {
                         </div>
                       </div>
 
-                      <div className="pt-2 border-t border-[#292642]/70 space-y-2">
+                      <div className="pt-2 border-t border-white/10 space-y-2">
                         <label className="flex items-center gap-2 cursor-pointer">
                           <input
                             type="checkbox"
                             checked={runExtended}
                             onChange={(e) => setRunExtended(e.target.checked)}
-                            className="accent-[#8055F6]"
+                            className="accent-[#22D3EE]"
                           />
-                          <span className="text-[#F5F3FF]">Run untimed extended GD diagnostic</span>
+                          <span className="text-[#F8FAFC]">Run untimed extended GD diagnostic</span>
                         </label>
                         {runExtended && (
                           <input
@@ -818,7 +818,7 @@ export function ExperimentLabPage() {
                             max={200000}
                             value={extendedUpdates}
                             onChange={(e) => setExtendedUpdates(Number(e.target.value))}
-                            className="w-full rounded border border-[#292642] bg-[#0E1126] px-2.5 py-1 font-mono text-[#F5F3FF]"
+                            className="w-full rounded border border-white/12 bg-[#080B14] px-2.5 py-1 font-mono text-[#F8FAFC]"
                           />
                         )}
                       </div>
@@ -828,7 +828,7 @@ export function ExperimentLabPage() {
 
                 {/* Compact Pre-run summary */}
                 {selectedDataset && (
-                  <div className="flex items-center justify-between text-[11px] font-mono text-[#A5A6BE] px-1">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 px-1">
                     <span>
                       {nTrainEst.toLocaleString()} train / {nTestEst.toLocaleString()} test
                     </span>
@@ -839,7 +839,7 @@ export function ExperimentLabPage() {
                 <button
                   type="submit"
                   disabled={running || !selectedDataset}
-                  className="neon-btn w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
+                  className="neon-btn w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold disabled:opacity-50"
                 >
                   {running ? (
                     <>
@@ -869,17 +869,17 @@ export function ExperimentLabPage() {
                     <div className="lab-panel-accent p-5">
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <div>
-                          <h2 className="text-sm font-semibold text-[#F5F3FF]">
+                          <h2 className="text-sm font-semibold text-[#F8FAFC]">
                             {view3D ? "3D Fitted Planes (2 features)" : mainChart.title}
                           </h2>
-                          <p className="text-xs text-[#A5A6BE]">{mainChart.subtitle}</p>
+                          <p className="text-xs text-slate-400">{mainChart.subtitle}</p>
                         </div>
                         <div className="flex items-center gap-2">
                           {surface3D && (
                             <button
                               type="button"
                               onClick={() => setView3D((v) => !v)}
-                              className="rounded-lg border border-[#292642] bg-[#0B0E20] px-2.5 py-1 text-xs text-[#D6C7FF] hover:border-[#8055F6]"
+                              className="rounded-lg border border-white/12 bg-white/[0.04] px-2.5 py-1 text-xs text-cyan-200 hover:border-cyan-400/50"
                             >
                               {view3D ? "Predicted vs. Actual" : "3D Planes"}
                             </button>
@@ -887,7 +887,7 @@ export function ExperimentLabPage() {
                           <button
                             type="button"
                             onClick={() => navigate(`/results/${runRecord.run_id}`)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#8055F6]/50 bg-[#8055F6]/15 px-3 py-1 text-xs font-medium text-[#F5F3FF] hover:bg-[#8055F6]/25"
+                            className="inline-flex items-center gap-1 rounded-lg border border-cyan-400/40 bg-cyan-400/12 px-3 py-1 text-xs font-medium text-[#F8FAFC] hover:bg-cyan-400/20"
                           >
                             Full Run Report <ExternalLink className="h-3 w-3" />
                           </button>
@@ -913,8 +913,8 @@ export function ExperimentLabPage() {
                           data={mainChart.traces}
                           height={380}
                           layout={{
-                            xaxis: { title: { text: mainChart.xLabel, font: { size: 11, color: "#A5A6BE" } } },
-                            yaxis: { title: { text: mainChart.yLabel, font: { size: 11, color: "#A5A6BE" } } },
+                            xaxis: { title: { text: mainChart.xLabel, font: { size: 11, color: "#94A3B8" } } },
+                            yaxis: { title: { text: mainChart.yLabel, font: { size: 11, color: "#94A3B8" } } },
                           }}
                         />
                       )}
@@ -923,12 +923,12 @@ export function ExperimentLabPage() {
                     {/* CONCEPT 02: 3 Horizontal KPI Glass Cards */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                       <Link to={`/results/${runRecord.run_id}`} className="kpi-card p-4 block group">
-                        <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#A5A6BE]">
+                        <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-400">
                           <span>Coefficient Error</span>
-                          <ArrowRight className="h-3.5 w-3.5 text-[#A5A6BE] group-hover:text-[#A78BFA] transition-colors" />
+                          <ArrowRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#22D3EE] transition-colors" />
                         </div>
                         <div className="mt-2.5 flex items-baseline justify-between gap-2 font-mono text-sm font-semibold tabular-nums">
-                          <span className="text-[#7775FF]">
+                          <span className="text-[#22D3EE]">
                             NE:{" "}
                             {neRes?.status === "stopped"
                               ? "Stopped"
@@ -936,7 +936,7 @@ export function ExperimentLabPage() {
                                 ? "N/A"
                                 : fmtPercentFromRatio(neRes?.metrics?.relative_coefficient_error)}
                           </span>
-                          <span className="text-[#B18BFF]">
+                          <span className="text-[#EC4899]">
                             GD:{" "}
                             {gdRes?.status === "stopped"
                               ? "Stopped"
@@ -948,30 +948,30 @@ export function ExperimentLabPage() {
                       </Link>
 
                       <Link to={`/results/${runRecord.run_id}`} className="kpi-card p-4 block group">
-                        <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#A5A6BE]">
+                        <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-400">
                           <span>Test RMSE</span>
-                          <ArrowRight className="h-3.5 w-3.5 text-[#A5A6BE] group-hover:text-[#A78BFA] transition-colors" />
+                          <ArrowRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#22D3EE] transition-colors" />
                         </div>
                         <div className="mt-2.5 flex items-baseline justify-between gap-2 font-mono text-sm font-semibold tabular-nums">
-                          <span className="text-[#7775FF]">
+                          <span className="text-[#22D3EE]">
                             NE: {neRes?.status === "completed" ? fmtNum(neRes.metrics?.test_rmse, 5) : "Stopped"}
                           </span>
-                          <span className="text-[#B18BFF]">
+                          <span className="text-[#EC4899]">
                             GD: {gdRes?.status === "completed" ? fmtNum(gdRes.metrics?.test_rmse, 5) : "Stopped"}
                           </span>
                         </div>
                       </Link>
 
                       <Link to={`/results/${runRecord.run_id}`} className="kpi-card p-4 block group">
-                        <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#A5A6BE]">
+                        <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-400">
                           <span>Median Runtime</span>
-                          <ArrowRight className="h-3.5 w-3.5 text-[#A5A6BE] group-hover:text-[#A78BFA] transition-colors" />
+                          <ArrowRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#22D3EE] transition-colors" />
                         </div>
                         <div className="mt-2.5 flex items-baseline justify-between gap-2 font-mono text-sm font-semibold tabular-nums">
-                          <span className="text-[#7775FF]">
+                          <span className="text-[#22D3EE]">
                             NE: {neRes ? fmtMs(neRes.timing.median_ms) : "—"}
                           </span>
-                          <span className="text-[#B18BFF]">
+                          <span className="text-[#EC4899]">
                             GD: {gdRes ? fmtMs(gdRes.timing.median_ms) : "—"}
                           </span>
                         </div>
@@ -979,14 +979,14 @@ export function ExperimentLabPage() {
                     </div>
 
                     {runRecord.interpretation?.different_coefficients_similar_predictions && (
-                      <div className="rounded-xl border border-[#8055F6]/50 bg-[#8055F6]/12 px-4 py-3 text-xs text-[#F5F3FF]">
+                      <div className="rounded-xl border border-cyan-400/35 bg-cyan-400/10 px-4 py-3 text-xs text-[#F8FAFC]">
                         <strong>Central phenomenon observed:</strong> NE and GD coefficient vectors
                         differ by{" "}
-                        <span className="font-mono font-semibold text-[#D6C7FF]">
+                        <span className="font-mono font-semibold text-cyan-200">
                           {fmtPercentFromRatio(runRecord.interpretation.coefficient_gap_relative)}
                         </span>
                         , while held-out test predictions differ by only{" "}
-                        <span className="font-mono font-semibold text-[#D6C7FF]">
+                        <span className="font-mono font-semibold text-cyan-200">
                           {fmtNum(runRecord.interpretation.prediction_gap_rmse, 5)}
                         </span>{" "}
                         RMSE.
@@ -995,16 +995,16 @@ export function ExperimentLabPage() {
                   </>
                 ) : (
                   <div className="lab-panel-accent p-8 flex flex-col items-center justify-center text-center min-h-[430px] space-y-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#8055F6]/45 bg-[#8055F6]/15 text-[#A78BFA] shadow-[0_0_24px_-6px_rgba(128,85,246,0.8)]">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/40 bg-cyan-400/12 text-[#22D3EE] shadow-[0_0_28px_-6px_rgba(34,211,238,0.65)]">
                       <FlaskConical className="h-6 w-6" />
                     </div>
                     <div className="max-w-md space-y-1.5">
-                      <h3 className="text-base font-semibold text-[#F5F3FF]">
+                      <h3 className="text-base font-semibold text-[#F8FAFC]">
                         Ready to Execute Shared Comparison
                       </h3>
-                      <p className="text-xs text-[#A5A6BE] leading-relaxed">
+                      <p className="text-xs text-slate-400 leading-relaxed">
                         Tune parameters on the left dock and click{" "}
-                        <strong className="text-[#F5F3FF]">Run Experiment</strong> to compute real
+                        <strong className="text-[#F8FAFC]">Run Experiment</strong> to compute real
                         Normal Equations and Batch Gradient Descent metrics on the backend.
                       </p>
                     </div>
@@ -1015,7 +1015,7 @@ export function ExperimentLabPage() {
                           type="button"
                           disabled={quickGenBusy}
                           onClick={() => handleQuickSynthetic("near_dependent")}
-                          className="rounded-md border border-[#8055F6]/50 bg-[#8055F6]/15 px-2.5 py-1 text-[11px] text-[#F5F3FF] hover:bg-[#8055F6]/25"
+                          className="rounded-md border border-cyan-400/40 bg-cyan-400/12 px-2.5 py-1 text-[11px] text-[#F8FAFC] hover:bg-cyan-400/20"
                         >
                           + Near-Dependent (ρ=0.999999)
                         </button>
@@ -1023,7 +1023,7 @@ export function ExperimentLabPage() {
                           type="button"
                           disabled={quickGenBusy}
                           onClick={() => handleQuickSynthetic("large_offset")}
-                          className="rounded-md border border-[#292642] bg-[#141833] px-2.5 py-1 text-[11px] text-[#D6C7FF] hover:border-[#8055F6]"
+                          className="rounded-md border border-white/12 bg-white/[0.06] px-2.5 py-1 text-[11px] text-cyan-200 hover:border-cyan-400/50"
                         >
                           + Large Offset (1e6)
                         </button>
@@ -1036,11 +1036,11 @@ export function ExperimentLabPage() {
                 {job && (
                   <div className="lab-panel p-4 space-y-3">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-mono uppercase tracking-wider text-[#A78BFA]">
+                      <span className="font-mono uppercase tracking-wider text-[#22D3EE]">
                         Backend Execution Stages ({job.status})
                       </span>
                       {runRecord && (
-                        <span className="font-mono text-[11px] text-[#A5A6BE]">
+                        <span className="font-mono text-[11px] text-slate-400">
                           κ(X) = {fmtNum(runRecord.conditioning.condition_X, 2)} ·{" "}
                           {runRecord.identifiability.unique ? "Unique" : "Nonunique"}
                         </span>
@@ -1052,28 +1052,28 @@ export function ExperimentLabPage() {
                           key={st.key}
                           className={`rounded-lg border px-3 py-2 text-xs ${
                             st.status === "running"
-                              ? "border-[#8055F6] bg-[#8055F6]/15"
+                              ? "border-cyan-400/50 bg-cyan-400/15"
                               : st.status === "failed"
                                 ? "border-rose-500/40 bg-rose-950/25"
-                                : "border-[#292642] bg-[#070918]"
+                                : "border-white/12 bg-black/60"
                           }`}
                         >
-                          <div className="flex items-center gap-1.5 font-medium text-[#F5F3FF]">
+                          <div className="flex items-center gap-1.5 font-medium text-[#F8FAFC]">
                             {st.status === "done" && (
                               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
                             )}
                             {st.status === "running" && (
-                              <Loader2 className="h-3.5 w-3.5 text-[#A78BFA] animate-spin shrink-0" />
+                              <Loader2 className="h-3.5 w-3.5 text-[#22D3EE] animate-spin shrink-0" />
                             )}
                             {st.status === "failed" && (
                               <XCircle className="h-3.5 w-3.5 text-rose-400 shrink-0" />
                             )}
                             {(st.status === "pending" || st.status === "skipped") && (
-                              <Circle className="h-3.5 w-3.5 text-[#A5A6BE]/40 shrink-0" />
+                              <Circle className="h-3.5 w-3.5 text-slate-400/40 shrink-0" />
                             )}
                             <span className="truncate">{st.label}</span>
                           </div>
-                          <div className="mt-1 flex items-center justify-between gap-2 text-[10px] font-mono text-[#A5A6BE]">
+                          <div className="mt-1 flex items-center justify-between gap-2 text-[10px] font-mono text-slate-400">
                             <span className="truncate">{st.detail ?? st.status}</span>
                             {st.duration_ms !== null && (
                               <span className="shrink-0">{fmtMs(st.duration_ms)}</span>
