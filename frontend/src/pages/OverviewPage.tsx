@@ -1,17 +1,18 @@
-import { ArrowRight, BookOpen, Database, FlaskConical, GitCompare, Layers } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { ArrowRight, BookOpen, Database, FlaskConical, GitCompare, Layers, Sparkles } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import type { PlotlyTrace } from "plotly.js-dist-min";
+import { LossLandscapeHero } from "../components/LossLandscapeHero";
 import { DATA_TEST_COLOR, DATA_TRAIN_COLOR, GD_COLOR, NE_COLOR, PlotlyChart } from "../components/PlotlyChart";
 import { Badge, ErrorBanner, SkeletonBlock } from "../components/UiStates";
 import { api } from "../services/api";
 import type { OverviewDemoResponse, RunSummary } from "../types/api";
 
 const PROTOCOL_STEPS = [
-  { step: "01", title: "Same Dataset", desc: "Identical numeric columns and float64 values" },
+  { step: "01", title: "Same Dataset", desc: "Identical numeric columns and float64 arrays" },
   { step: "02", title: "Same Split", desc: "Python random.Random(42), 80% train / 20% test" },
   { step: "03", title: "Same Scaling", desc: "Training means & population std applied to test" },
-  { step: "04", title: "Same Evaluation", desc: "Coefficient accuracy separated from prediction RMSE" },
+  { step: "04", title: "Same Evaluation", desc: "Coefficient accuracy separated from test RMSE" },
 ];
 
 const HISTORICAL_FACTS = [
@@ -26,6 +27,8 @@ export function OverviewPage() {
   const [liveRuns, setLiveRuns] = useState<RunSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [heroMode, setHeroMode] = useState<"landscape" | "interactive">("landscape");
+  const chartSectionRef = useRef<HTMLDivElement | null>(null);
 
   const load = () => {
     setLoading(true);
@@ -112,72 +115,166 @@ export function OverviewPage() {
     ];
   }, [demo]);
 
+  const handleExpandFromHero = () => {
+    setHeroMode("interactive");
+    chartSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
   return (
     <div className="space-y-10">
-      {/* Hero */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-5 space-y-5">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="purple">PROJECT LINEAR</Badge>
-            <Badge tone="neutral">Interactive Scientific Research Lab</Badge>
+      {/* CONCEPT 01 HERO */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
+        <div className="lg:col-span-5 space-y-6">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#292642] bg-[#0F132B]/90 px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-widest text-[#C6C5FF]">
+            <span className="h-2 w-2 rounded-full bg-[#8055F6] shadow-[0_0_8px_#A78BFA]" />
+            Scientific Regression Lab
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-[#F5F3FF]">
-            Two Methods.{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7775FF] via-[#A78BFA] to-[#B18BFF]">
+          <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.04] text-[#F5F3FF]">
+            <span className="block">Two Methods.</span>
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#8B7BFF] via-[#A78BFA] to-[#C4A7FF]">
               One Model.
             </span>
           </h1>
 
-          <p className="text-base text-[#A5A6BE] leading-relaxed">
-            A comparative study of{" "}
-            <span className="text-[#F5F3FF] font-medium">Normal Equations</span> (manual Gaussian
-            Elimination with Partial Pivoting) and{" "}
-            <span className="text-[#F5F3FF] font-medium">Batch Gradient Descent</span> under a
-            single shared experimental protocol.
+          <p className="text-base text-[#A5A6BE] leading-relaxed max-w-md">
+            Comparing <span className="text-[#F5F3FF] font-medium">Normal Equations</span> and{" "}
+            <span className="text-[#F5F3FF] font-medium">Batch Gradient Descent</span> under one
+            shared experimental protocol.
           </p>
-
-          <div className="rounded-xl border border-[#8055F6]/30 bg-[#101329]/90 p-4">
-            <p className="text-[11px] font-mono uppercase tracking-wider text-[#A78BFA]">
-              Central Research Question
-            </p>
-            <p className="mt-1.5 text-sm font-medium text-[#F5F3FF]">
-              Can two algorithms produce significantly different coefficient vectors while
-              generating almost identical predictions?
-            </p>
-          </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
               to="/experiment"
-              className="neon-btn inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white"
+              className="neon-btn inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white"
             >
-              <FlaskConical className="h-4 w-4" />
               Run Experiment
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/methods"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#292642] bg-[#101329] px-5 py-2.5 text-sm font-medium text-[#F5F3FF] hover:border-[#8055F6]/60 hover:bg-[#151936] transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#292642] bg-[#0F132B]/90 px-6 py-3 text-sm font-medium text-[#F5F3FF] hover:border-[#8055F6]/60 hover:bg-[#151936] transition-colors"
             >
-              <BookOpen className="h-4 w-4 text-[#A78BFA]" />
               Explore Methods
             </Link>
           </div>
+
+          <div className="rounded-xl border border-[#8055F6]/25 bg-[#0D1025]/80 p-4">
+            <p className="text-[10px] font-mono uppercase tracking-widest text-[#A78BFA]">
+              Central Research Question
+            </p>
+            <p className="mt-1 text-sm text-[#E2E0FF] leading-snug">
+              Can two algorithms produce significantly different coefficient vectors while
+              generating almost identical predictions?
+            </p>
+          </div>
         </div>
 
-        {/* Hero live plot */}
-        <div className="lg:col-span-7 lab-panel-accent p-4 sm:p-5">
+        {/* Hero Visual: 3D Loss Landscape OR Expanded Interactive Plotly Regression */}
+        <div className="lg:col-span-7 space-y-3" ref={chartSectionRef}>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#A5A6BE]">
+              {heroMode === "landscape"
+                ? "Quadratic Loss Surface & Live Backend Fit"
+                : "Interactive Backend Regression Comparison"}
+            </span>
+            <div className="inline-flex rounded-lg border border-[#292642] bg-[#0D1025] p-0.5 text-[11px]">
+              <button
+                type="button"
+                onClick={() => setHeroMode("landscape")}
+                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-colors ${
+                  heroMode === "landscape"
+                    ? "bg-[#8055F6]/25 text-[#F5F3FF]"
+                    : "text-[#A5A6BE] hover:text-[#F5F3FF]"
+                }`}
+              >
+                <Sparkles className="h-3 w-3 text-[#A78BFA]" /> 3D Landscape
+              </button>
+              <button
+                type="button"
+                onClick={() => setHeroMode("interactive")}
+                className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                  heroMode === "interactive"
+                    ? "bg-[#8055F6]/25 text-[#F5F3FF]"
+                    : "text-[#A5A6BE] hover:text-[#F5F3FF]"
+                }`}
+              >
+                Interactive Plot
+              </button>
+            </div>
+          </div>
+
+          {heroMode === "landscape" ? (
+            <LossLandscapeHero demo={demo} onExpandChart={handleExpandFromHero} />
+          ) : (
+            <div className="lab-panel-accent p-4 sm:p-5">
+              {loading ? (
+                <SkeletonBlock className="h-[340px]" />
+              ) : error ? (
+                <ErrorBanner title="Could not load backend demo" message={error} onRetry={load} />
+              ) : (
+                <>
+                  <PlotlyChart
+                    data={chartData}
+                    height={340}
+                    ariaLabel="Scatter plot of synthetic observations with Normal Equations and Gradient Descent fitted lines"
+                    layout={{
+                      xaxis: { title: { text: "Feature x (raw units)", font: { size: 11, color: "#A5A6BE" } } },
+                      yaxis: { title: { text: "Target y", font: { size: 11, color: "#A5A6BE" } } },
+                      margin: { l: 54, r: 16, t: 36, b: 44 },
+                    }}
+                  />
+                  {demo && (
+                    <p className="mt-2 text-[11px] font-mono text-[#A5A6BE]">{demo.label}</p>
+                  )}
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* CONCEPT 01 PROTOCOL STRIP (4 Sleek Horizontal Pills) */}
+      <section aria-labelledby="protocol-heading" className="space-y-3">
+        <h2 id="protocol-heading" className="sr-only">
+          Shared Experimental Protocol
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {PROTOCOL_STEPS.map((item, idx) => (
+            <div
+              key={item.step}
+              className="group relative flex items-center gap-3 rounded-xl border border-[#292642] bg-[#0D1025]/90 px-4 py-3.5 hover:border-[#8055F6]/50 transition-colors"
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#8055F6]/40 bg-[#8055F6]/15 font-mono text-xs font-semibold text-[#C6C5FF]">
+                {item.step}
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-sm font-semibold text-[#F5F3FF]">{item.title}</h3>
+                <p className="text-[11px] text-[#A5A6BE] truncate" title={item.desc}>
+                  {item.desc}
+                </p>
+              </div>
+              {idx < PROTOCOL_STEPS.length - 1 && (
+                <ArrowRight className="hidden lg:block absolute -right-2.5 z-10 h-4 w-4 text-[#5532A8]" />
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Live Regression Chart Preview (always visible below hero when in 3D mode) */}
+      {heroMode === "landscape" && (
+        <section className="lab-panel-accent p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <div>
               <h2 className="text-sm font-semibold text-[#F5F3FF]">
                 Live Backend Regression Comparison
               </h2>
               <p className="text-xs text-[#A5A6BE]">
-                Hover any point to inspect coordinates and actual vs. predicted values.
+                Hover any test point to inspect coordinates and actual vs. predicted values.
               </p>
             </div>
-            <div className="flex items-center gap-3 text-xs">
+            <div className="flex items-center gap-4 text-xs">
               <span className="inline-flex items-center gap-1.5 text-[#C6C5FF]">
                 <span className="h-0.5 w-4 bg-[#7775FF]" /> NE (solid)
               </span>
@@ -186,63 +283,27 @@ export function OverviewPage() {
               </span>
             </div>
           </div>
-
           {loading ? (
-            <SkeletonBlock className="h-[340px]" />
+            <SkeletonBlock className="h-[300px]" />
           ) : error ? (
             <ErrorBanner title="Could not load backend demo" message={error} onRetry={load} />
           ) : (
             <>
               <PlotlyChart
                 data={chartData}
-                height={340}
+                height={300}
                 ariaLabel="Scatter plot of synthetic observations with Normal Equations and Gradient Descent fitted lines"
                 layout={{
                   xaxis: { title: { text: "Feature x (raw units)", font: { size: 11, color: "#A5A6BE" } } },
                   yaxis: { title: { text: "Target y", font: { size: 11, color: "#A5A6BE" } } },
-                  margin: { l: 54, r: 16, t: 36, b: 44 },
+                  margin: { l: 54, r: 16, t: 32, b: 42 },
                 }}
               />
-              {demo && (
-                <p className="mt-2 text-[11px] font-mono text-[#A5A6BE]">{demo.label}</p>
-              )}
+              {demo && <p className="mt-2 text-[11px] font-mono text-[#A5A6BE]">{demo.label}</p>}
             </>
           )}
-        </div>
-      </section>
-
-      {/* Shared Experimental Protocol Strip */}
-      <section aria-labelledby="protocol-heading" className="lab-panel p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-          <div>
-            <p className="text-[11px] font-mono uppercase tracking-wider text-[#A78BFA]">
-              Shared Experimental Protocol
-            </p>
-            <h2 id="protocol-heading" className="text-lg font-semibold text-[#F5F3FF]">
-              Eliminating Confounders Before Comparing Solvers
-            </h2>
-          </div>
-          <span className="text-xs font-mono text-[#A5A6BE]">float64 · identical rows</span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {PROTOCOL_STEPS.map((item, idx) => (
-            <div
-              key={item.step}
-              className="relative rounded-lg border border-[#292642] bg-[#0B0E20]/90 p-4"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-[#A78BFA]">{item.step}</span>
-                {idx < PROTOCOL_STEPS.length - 1 && (
-                  <ArrowRight className="hidden lg:block h-3.5 w-3.5 text-[#5532A8]" />
-                )}
-              </div>
-              <h3 className="mt-2 text-sm font-semibold text-[#F5F3FF]">{item.title}</h3>
-              <p className="mt-1 text-xs text-[#A5A6BE] leading-relaxed">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Historical Study Facts vs Live Local Runs */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -260,10 +321,7 @@ export function OverviewPage() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {HISTORICAL_FACTS.map((f) => (
-              <div
-                key={f.label}
-                className="rounded-lg border border-[#292642] bg-[#0B0E20] p-3.5"
-              >
+              <div key={f.label} className="kpi-card p-3.5">
                 <div className="text-2xl font-bold font-mono tabular-nums text-[#F5F3FF]">
                   {f.value}
                 </div>
@@ -271,11 +329,6 @@ export function OverviewPage() {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-xs text-[#A5A6BE]">
-            The original 17 CSV archive and <code className="text-[#D6C7FF]">records/results.json</code>{" "}
-            are not bundled in this package; historical tables are preserved verbatim and never mixed
-            with newly executed experiments.
-          </p>
         </div>
 
         <div className="lg:col-span-4 lab-panel p-5 sm:p-6 flex flex-col justify-between">
@@ -283,18 +336,16 @@ export function OverviewPage() {
             <p className="text-[11px] font-mono uppercase tracking-wider text-[#A78BFA]">
               Local Session Workspace
             </p>
-            <h2 className="text-base font-semibold text-[#F5F3FF] mt-0.5">
-              Live New Experiments
-            </h2>
+            <h2 className="text-base font-semibold text-[#F5F3FF] mt-0.5">Live New Experiments</h2>
             <div className="mt-4 flex items-baseline gap-2">
               <span className="text-3xl font-bold font-mono tabular-nums text-[#A78BFA]">
                 {liveRuns.length}
               </span>
-              <span className="text-xs text-[#A5A6BE]">saved live run(s) in this workspace</span>
+              <span className="text-xs text-[#A5A6BE]">saved live run(s)</span>
             </div>
             <p className="mt-2 text-xs text-[#A5A6BE]">
-              Upload your own CSV, import verified UCI datasets, or generate deterministic synthetic
-              systems to test both solvers immediately.
+              Upload CSVs, import UCI datasets, or generate deterministic synthetic matrices to run
+              both solvers live.
             </p>
           </div>
 
@@ -321,42 +372,35 @@ export function OverviewPage() {
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Link
           to="/insights/findings"
-          className="lab-panel p-5 hover:border-[#8055F6]/60 transition-colors group"
+          className="kpi-card p-5 group"
         >
           <Layers className="h-4 w-4 text-[#A78BFA]" />
           <h3 className="mt-3 text-sm font-semibold text-[#F5F3FF] group-hover:text-[#A78BFA] transition-colors">
             Different Coefficients, Similar Predictions
           </h3>
           <p className="mt-1 text-xs text-[#A5A6BE]">
-            Explore the near-dependent standardized benchmark (0.0188% vs. 100% coefficient error
-            with 0.53682 vs. 0.53679 RMSE) and run a controlled synthetic dependence sweep.
+            Explore the near-dependent standardized benchmark (0.0188% vs. 100% error with 0.53682
+            vs. 0.53679 RMSE) and run a live synthetic sweep.
           </p>
         </Link>
-        <Link
-          to="/insights/performance"
-          className="lab-panel p-5 hover:border-[#8055F6]/60 transition-colors group"
-        >
+        <Link to="/insights/performance" className="kpi-card p-5 group">
           <FlaskConical className="h-4 w-4 text-[#7775FF]" />
           <h3 className="mt-3 text-sm font-semibold text-[#F5F3FF] group-hover:text-[#A78BFA] transition-colors">
             Runtime, Allocation &amp; Convergence
           </h3>
           <p className="mt-1 text-xs text-[#A5A6BE]">
             Compare single-threaded <code className="text-[#D6C7FF]">perf_counter_ns</code> timings
-            and <code className="text-[#D6C7FF]">tracemalloc</code> peak allocations without collapsing
-            them into one score.
+            and <code className="text-[#D6C7FF]">tracemalloc</code> peak allocations transparently.
           </p>
         </Link>
-        <Link
-          to="/insights/limitations"
-          className="lab-panel p-5 hover:border-[#8055F6]/60 transition-colors group"
-        >
+        <Link to="/insights/limitations" className="kpi-card p-5 group">
           <BookOpen className="h-4 w-4 text-[#B18BFF]" />
           <h3 className="mt-3 text-sm font-semibold text-[#F5F3FF] group-hover:text-[#A78BFA] transition-colors">
             Evidence Boundaries &amp; Conclusion
           </h3>
           <p className="mt-1 text-xs text-[#A5A6BE]">
-            Why there is no universal winner, what a small-pivot warning does and does not certify,
-            and exact references.
+            Why there is no universal winner, pivot safeguard boundaries, and authoritative UCI &amp;
+            NumPy citations.
           </p>
         </Link>
       </section>

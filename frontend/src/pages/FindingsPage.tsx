@@ -1,4 +1,4 @@
-import { Play, Sparkles } from "lucide-react";
+import { Activity, Award, Minimize2, Play, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import type { PlotlyTrace } from "plotly.js-dist-min";
 import { MathBlock } from "../components/MathBlock";
@@ -9,6 +9,24 @@ import type { BenchmarkResponse, DependenceAnalysisResponse, ScalingMode } from 
 import { fmtNum, fmtPercentFromRatio, fmtPercentValue } from "../utils/format";
 
 const DEFAULT_RHOS = [0, 0.5, 0.9, 0.99, 0.999, 0.9999, 0.99999, 0.999999, 0.9999999, 1.0];
+
+const CONCEPT_PILLARS = [
+  {
+    icon: Minimize2,
+    title: "Standardization Stabilizes",
+    subtitle: "Fixes large-offset direct solves (100.1% raw → 7.086e-13% standardized).",
+  },
+  {
+    icon: Activity,
+    title: "Flat Curvature Valleys",
+    subtitle: "Large weight shifts cancel out, leaving held-out prediction RMSE almost unchanged.",
+  },
+  {
+    icon: Award,
+    title: "No Universal Winner",
+    subtitle: "Coefficient accuracy, test RMSE, and runtime answer separate questions.",
+  },
+];
 
 export function FindingsPage() {
   const [benchmark, setBenchmark] = useState<BenchmarkResponse | null>(null);
@@ -56,6 +74,37 @@ export function FindingsPage() {
     loadBenchmark();
     runSweep();
   }, []);
+
+  // Concept 03 side-by-side luminous comparison bars (static historical report values)
+  const paradoxCoefBars = useMemo<PlotlyTrace[]>(
+    () => [
+      {
+        type: "bar",
+        x: ["NE", "GD"],
+        y: [0.0188, 100],
+        text: ["0.0188%", "100%"],
+        marker: { color: [NE_COLOR, GD_COLOR] },
+        showlegend: false,
+        hovertemplate: "%{x}: %{y}% coefficient error (historical)<extra></extra>",
+      },
+    ],
+    []
+  );
+
+  const paradoxRmseBars = useMemo<PlotlyTrace[]>(
+    () => [
+      {
+        type: "bar",
+        x: ["NE", "GD"],
+        y: [0.53682, 0.53679],
+        text: ["0.53682", "0.53679"],
+        marker: { color: [NE_COLOR, GD_COLOR] },
+        showlegend: false,
+        hovertemplate: "%{x}: %{y:.5f} Test RMSE (historical)<extra></extra>",
+      },
+    ],
+    []
+  );
 
   const sweepCoefTraces = useMemo<PlotlyTrace[]>(() => {
     if (!sweep) return [];
@@ -131,58 +180,100 @@ export function FindingsPage() {
   }
 
   return (
-    <div className="space-y-9">
-      {/* Main Finding Hero */}
-      <section className="lab-panel-accent p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div className="lg:col-span-7 space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="purple">Main Scientific Finding</Badge>
-            <Badge tone="warning">Historical Report Values</Badge>
+    <div className="space-y-10">
+      {/* CONCEPT 03 EDITORIAL HERO HEADER */}
+      <section className="space-y-6">
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="text-[11px] font-mono uppercase tracking-widest text-[#A78BFA]">
+              Key Scientific Finding
+            </span>
+            <Badge tone="warning">Historical Report Values · Near-Dependent Standardized</Badge>
           </div>
-          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F5F3FF]">
-            Different Coefficients.{" "}
-            <span className="text-[#A78BFA]">Almost Identical Predictions.</span>
+          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06] text-[#F5F3FF]">
+            <span className="block">Different Coefficients.</span>
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#8B7BFF] via-[#A78BFA] to-[#C4A7FF]">
+              Almost Identical Predictions.
+            </span>
           </h1>
-          <p className="text-sm text-[#A5A6BE] leading-relaxed">
-            In the archived standardized near-dependent example (
-            <code className="text-[#D6C7FF]">03_first_sampled_miss</code>), Batch Gradient Descent
-            missed the reference coefficient vector by 100% at 5,000 updates—yet achieved almost
-            identical held-out test RMSE on the exact same test rows.
-          </p>
         </div>
 
-        <div className="lg:col-span-5 rounded-xl border border-[#292642] bg-[#080A18]/90 p-4 space-y-3">
-          <p className="text-[11px] font-mono uppercase tracking-wider text-[#A5A6BE]">
-            Archived Standardized Near-Dependent Case
-          </p>
-          <table className="w-full text-xs font-mono tabular-nums">
-            <thead className="border-b border-[#292642] text-[#A5A6BE]">
-              <tr>
-                <th className="py-1.5 text-left font-sans">Metric</th>
-                <th className="py-1.5 text-right text-[#C6C5FF]">Normal Eq.</th>
-                <th className="py-1.5 text-right text-[#E5D6FF]">Gradient Desc.</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#292642]/50">
-              <tr>
-                <td className="py-2.5 font-sans text-[#A5A6BE]">Coefficient Error</td>
-                <td className="py-2.5 text-right font-semibold text-[#F5F3FF]">0.0188%</td>
-                <td className="py-2.5 text-right font-semibold text-[#E5D6FF]">100%</td>
-              </tr>
-              <tr>
-                <td className="py-2.5 font-sans text-[#A5A6BE]">Test RMSE</td>
-                <td className="py-2.5 text-right font-semibold text-[#F5F3FF]">0.53682</td>
-                <td className="py-2.5 text-right font-semibold text-[#F5F3FF]">0.53679</td>
-              </tr>
-            </tbody>
-          </table>
-          <p className="text-[11px] text-[#A5A6BE]">
-            Static historical values from Table 1 of the research report (not recomputed live).
-          </p>
+        {/* CONCEPT 03: Side-by-side Split Luminous Comparison Bars */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className="lab-panel-accent p-5">
+            <div className="flex items-center justify-between mb-1">
+              <div>
+                <h2 className="text-sm font-semibold text-[#F5F3FF]">
+                  Coefficient Error (% · Log Scale)
+                </h2>
+                <p className="text-xs text-[#A5A6BE]">
+                  Logarithmic comparison · NE 0.0188% vs. GD 100%
+                </p>
+              </div>
+              <Badge tone="ne">5,300× gap</Badge>
+            </div>
+            <PlotlyChart
+              data={paradoxCoefBars}
+              height={260}
+              layout={{
+                yaxis: {
+                  type: "log",
+                  range: [-2.2, 2.5],
+                  title: { text: "Error (%)", font: { size: 10, color: "#A5A6BE" } },
+                },
+                margin: { l: 54, r: 20, t: 24, b: 36 },
+                annotations: [
+                  { x: "NE", y: Math.log10(0.0188), text: "0.0188%", yshift: 14, showarrow: false, font: { family: "JetBrains Mono, monospace", size: 12, color: "#F5F3FF" } },
+                  { x: "GD", y: Math.log10(100), text: "100%", yshift: 14, showarrow: false, font: { family: "JetBrains Mono, monospace", size: 12, color: "#F5F3FF" } },
+                ],
+              }}
+            />
+          </div>
+
+          <div className="lab-panel-accent p-5">
+            <div className="flex items-center justify-between mb-1">
+              <div>
+                <h2 className="text-sm font-semibold text-[#F5F3FF]">Held-Out Test RMSE</h2>
+                <p className="text-xs text-[#A5A6BE]">
+                  Prediction error on the exact same test rows · 0.53682 vs. 0.53679
+                </p>
+              </div>
+              <Badge tone="gd">0.006% diff</Badge>
+            </div>
+            <PlotlyChart
+              data={paradoxRmseBars}
+              height={260}
+              layout={{
+                yaxis: {
+                  range: [0, 0.72],
+                  title: { text: "Test RMSE", font: { size: 10, color: "#A5A6BE" } },
+                },
+                margin: { l: 54, r: 20, t: 24, b: 36 },
+                annotations: [
+                  { x: "NE", y: 0.53682, text: "0.53682", yshift: 14, showarrow: false, font: { family: "JetBrains Mono, monospace", size: 12, color: "#F5F3FF" } },
+                  { x: "GD", y: 0.53679, text: "0.53679", yshift: 14, showarrow: false, font: { family: "JetBrains Mono, monospace", size: 12, color: "#F5F3FF" } },
+                ],
+              }}
+            />
+          </div>
+        </div>
+
+        {/* CONCEPT 03: 3 Editorial Insight Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {CONCEPT_PILLARS.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div key={pillar.title} className="kpi-card p-5 space-y-2.5">
+                <Icon className="h-5 w-5 text-[#A78BFA]" />
+                <h3 className="text-sm font-semibold text-[#F5F3FF]">{pillar.title}</h3>
+                <p className="text-xs text-[#A5A6BE] leading-relaxed">{pillar.subtitle}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
-      {/* Why it happens: Geometry & arithmetic */}
+      {/* Why it happens: Geometry & Table 1 */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-6 lab-panel p-5 sm:p-6 space-y-3">
           <h2 className="text-base font-semibold text-[#F5F3FF]">
@@ -240,9 +331,7 @@ export function FindingsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {benchmark.findings.map((f, idx) => (
             <div key={f.title} className="lab-panel p-4 space-y-2">
-              <span className="font-mono text-[11px] text-[#A78BFA]">
-                Finding 0{idx + 1}
-              </span>
+              <span className="font-mono text-[11px] text-[#A78BFA]">Finding 0{idx + 1}</span>
               <h3 className="text-sm font-semibold text-[#F5F3FF]">{f.title}</h3>
               <p className="text-xs text-[#A5A6BE] leading-relaxed">{f.body}</p>
             </div>
@@ -274,7 +363,7 @@ export function FindingsPage() {
               <select
                 value={scaling}
                 onChange={(e) => setScaling(e.target.value as ScalingMode)}
-                className="rounded-md border border-[#292642] bg-[#080A18] px-2.5 py-1.5 text-[#F5F3FF]"
+                className="rounded-md border border-[#292642] bg-[#070918] px-2.5 py-1.5 text-[#F5F3FF]"
               >
                 <option value="standardized">Standardized</option>
                 <option value="raw">Raw</option>
@@ -289,7 +378,7 @@ export function FindingsPage() {
                 max={10}
                 value={noiseSd}
                 onChange={(e) => setNoiseSd(Number(e.target.value))}
-                className="w-20 rounded-md border border-[#292642] bg-[#080A18] px-2 py-1.5 font-mono text-[#F5F3FF]"
+                className="w-20 rounded-md border border-[#292642] bg-[#070918] px-2 py-1.5 font-mono text-[#F5F3FF]"
               />
             </label>
             <label className="space-y-1">
@@ -301,7 +390,7 @@ export function FindingsPage() {
                 step={500}
                 value={updates}
                 onChange={(e) => setUpdates(Number(e.target.value))}
-                className="w-24 rounded-md border border-[#292642] bg-[#080A18] px-2 py-1.5 font-mono text-[#F5F3FF]"
+                className="w-24 rounded-md border border-[#292642] bg-[#070918] px-2 py-1.5 font-mono text-[#F5F3FF]"
               />
             </label>
             <label className="space-y-1">
@@ -311,7 +400,7 @@ export function FindingsPage() {
                 min={0}
                 value={seed}
                 onChange={(e) => setSeed(Number(e.target.value))}
-                className="w-20 rounded-md border border-[#292642] bg-[#080A18] px-2 py-1.5 font-mono text-[#F5F3FF]"
+                className="w-20 rounded-md border border-[#292642] bg-[#070918] px-2 py-1.5 font-mono text-[#F5F3FF]"
               />
             </label>
             <button

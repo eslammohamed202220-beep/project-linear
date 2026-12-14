@@ -3,9 +3,9 @@
 
 @layer base {
   :root {
-    --bg-main: #080a18;
-    --bg-secondary: #101329;
-    --bg-elevated: #151936;
+    --bg-main: #060714;
+    --bg-secondary: #0e1126;
+    --bg-elevated: #141833;
     --purple-primary: #8055f6;
     --purple-lavender: #a78bfa;
     --purple-deep: #5532a8;
@@ -37,45 +37,103 @@
   }
 }
 
-/* Tabular figures for crisp scientific comparisons */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Restrained neon ambient lighting & lab surfaces */
+/* Deep obsidian studio canvas with controlled ultraviolet atmosphere */
 .lab-bg {
-  background-color: #080a18;
+  background-color: #060714;
   background-image:
-    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(128, 85, 246, 0.16), transparent 65%),
-    radial-gradient(ellipse 40% 30% at 88% 12%, rgba(119, 117, 255, 0.08), transparent 60%);
+    radial-gradient(ellipse 68% 42% at 62% -6%, rgba(128, 85, 246, 0.18), transparent 64%),
+    radial-gradient(ellipse 46% 32% at 15% 18%, rgba(119, 117, 255, 0.08), transparent 60%),
+    radial-gradient(ellipse 42% 30% at 88% 82%, rgba(177, 139, 255, 0.07), transparent 65%);
 }
 
 .lab-panel {
-  background: linear-gradient(180deg, rgba(16, 19, 41, 0.92) 0%, rgba(12, 15, 34, 0.94) 100%);
-  border: 1px solid #292642;
-  border-radius: 0.75rem;
+  background: linear-gradient(180deg, rgba(16, 19, 41, 0.86) 0%, rgba(10, 12, 28, 0.94) 100%);
+  border: 1px solid rgba(49, 45, 79, 0.85);
+  border-radius: 0.875rem;
+  backdrop-filter: blur(12px);
 }
 
 .lab-panel-accent {
-  background: linear-gradient(180deg, rgba(22, 24, 52, 0.95) 0%, rgba(14, 16, 36, 0.96) 100%);
-  border: 1px solid rgba(128, 85, 246, 0.42);
-  box-shadow: 0 0 28px -12px rgba(128, 85, 246, 0.38);
-  border-radius: 0.75rem;
+  background: linear-gradient(180deg, rgba(20, 23, 50, 0.92) 0%, rgba(11, 13, 30, 0.96) 100%);
+  border: 1px solid rgba(128, 85, 246, 0.36);
+  box-shadow:
+    0 0 36px -14px rgba(128, 85, 246, 0.42),
+    inset 0 1px 0 0 rgba(245, 243, 255, 0.05);
+  border-radius: 0.875rem;
+  backdrop-filter: blur(14px);
 }
 
 .neon-btn {
-  background: linear-gradient(135deg, #8055f6 0%, #6842e8 100%);
-  box-shadow: 0 0 20px -6px rgba(128, 85, 246, 0.7);
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d46ee 55%, #5b38d9 100%);
+  box-shadow:
+    0 0 24px -4px rgba(128, 85, 246, 0.72),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
   transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
 }
 
 .neon-btn:hover:not(:disabled) {
-  filter: brightness(1.08);
-  box-shadow: 0 0 26px -4px rgba(167, 139, 250, 0.8);
+  filter: brightness(1.09);
+  box-shadow:
+    0 0 32px -2px rgba(167, 139, 250, 0.85),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
 }
 
 .neon-btn:active:not(:disabled) {
   transform: translateY(1px);
+}
+
+/* Precision glowing ultraviolet range slider (Concept 02) */
+.neon-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #1b1e3b;
+  cursor: pointer;
+}
+
+.neon-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #0d1025;
+  border: 2.5px solid #a78bfa;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.85);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.neon-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 16px rgba(177, 139, 255, 1);
+}
+
+.neon-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #0d1025;
+  border: 2.5px solid #a78bfa;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.85);
+}
+
+/* Subtle KPI hover glow */
+.kpi-card {
+  background: linear-gradient(180deg, rgba(16, 19, 41, 0.9) 0%, rgba(10, 12, 28, 0.95) 100%);
+  border: 1px solid rgba(49, 45, 79, 0.85);
+  border-radius: 0.75rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.kpi-card:hover {
+  border-color: rgba(128, 85, 246, 0.55);
+  box-shadow: 0 0 24px -10px rgba(128, 85, 246, 0.45);
 }
 
 .katex-display {
@@ -85,14 +143,13 @@
   padding: 0.25rem 0;
 }
 
-/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #080a18;
+  background: #060714;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -101,5 +158,5 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3e3866;
+  background: #443d70;
 }
