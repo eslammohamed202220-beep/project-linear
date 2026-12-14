@@ -1,0 +1,22 @@
+# Python
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+.vercel/
+
+# Local generated/uploaded data and experiment outputs
+data/synthetic/*
+data/uploads/*
+data/public/*
+records/new_experiments/*
+!.gitkeep
+
+# Env files
+.env
+frontend/.env

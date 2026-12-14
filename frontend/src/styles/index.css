@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --bg-main: #080a18;
+    --bg-secondary: #101329;
+    --bg-elevated: #151936;
+    --purple-primary: #8055f6;
+    --purple-lavender: #a78bfa;
+    --purple-deep: #5532a8;
+    --text-primary: #f5f3ff;
+    --text-secondary: #a5a6be;
+    --border-subtle: #292642;
+    --series-ne: #7775ff;
+    --series-gd: #b18bff;
+  }
+
+  html {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    outline-color: var(--purple-lavender);
+  }
+}
+
+/* Tabular figures for crisp scientific comparisons */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Restrained neon ambient lighting & lab surfaces */
+.lab-bg {
+  background-color: #080a18;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(128, 85, 246, 0.16), transparent 65%),
+    radial-gradient(ellipse 40% 30% at 88% 12%, rgba(119, 117, 255, 0.08), transparent 60%);
+}
+
+.lab-panel {
+  background: linear-gradient(180deg, rgba(16, 19, 41, 0.92) 0%, rgba(12, 15, 34, 0.94) 100%);
+  border: 1px solid #292642;
+  border-radius: 0.75rem;
+}
+
+.lab-panel-accent {
+  background: linear-gradient(180deg, rgba(22, 24, 52, 0.95) 0%, rgba(14, 16, 36, 0.96) 100%);
+  border: 1px solid rgba(128, 85, 246, 0.42);
+  box-shadow: 0 0 28px -12px rgba(128, 85, 246, 0.38);
+  border-radius: 0.75rem;
+}
+
+.neon-btn {
+  background: linear-gradient(135deg, #8055f6 0%, #6842e8 100%);
+  box-shadow: 0 0 20px -6px rgba(128, 85, 246, 0.7);
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+
+.neon-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 0 26px -4px rgba(167, 139, 250, 0.8);
+}
+
+.neon-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.katex-display {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080a18;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #292642;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3e3866;
+}
